@@ -1,10 +1,28 @@
 import { Hono } from "hono";
 import { events } from "./events";
+import { DEFAULT_COST, hashString, PasswordTooLongError, verifyHash } from "./hashing";
 import { QueryValidationError } from "./validation";
 
 const app = new Hono<{ Bindings: Env }>();
 
 app.route("/", events);
+
+// ── Spike-only routes ────────────────────────────────────────────────────────
+
+/** Baseline for timing: the same round trip with no work. */
+app.get("/spike/noop", (c) => c.json({ ok: true }));
+
+/** Hash one password at a given cost: the bench times this from outside the Worker. */
+app.post("/spike/bcrypt/hash", async (c) => {
+  const { password, cost } = await c.req.json<{ password: string; cost?: number }>();
+  const hash = await hashString(password, cost ?? DEFAULT_COST);
+  return c.json({ hash });
+});
+
+app.post("/spike/bcrypt/verify", async (c) => {
+  const { password, hash } = await c.req.json<{ password: string; hash: string }>();
+  return c.json({ ok: await verifyHash(password, hash) });
+});
 
 // ── Errors, in the Python API's shapes (main.py) ─────────────────────────────
 
@@ -13,6 +31,9 @@ app.notFound((c) => c.json({ success: false, message: "Not Found" }, 404));
 app.onError((err, c) => {
   if (err instanceof QueryValidationError) {
     return c.json({ success: false, message: "Validation failed.", errors: err.errors }, 422);
+  }
+  if (err instanceof PasswordTooLongError) {
+    return c.json({ success: false, message: err.message }, 400);
   }
   console.error(err);
   return c.json({ success: false, message: "An unexpected error occurred" }, 500);
