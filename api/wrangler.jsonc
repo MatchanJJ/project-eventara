@@ -1,5 +1,7 @@
 // Eventara API on Cloudflare Workers. Nothing here is deployed yet: until the
-// domain and accounts exist, everything runs under `wrangler dev` and the tests.
+// domain and accounts exist, everything runs under `wrangler dev` and the tests
+// (Miniflare emulates every binding below). Ids marked PLACEHOLDER are filled
+// in when the resources are created.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "eventara-api",
@@ -19,5 +21,44 @@
     "DISPLAY_TIMEZONE": "Asia/Manila",
     "MAIL_FROM": "noreply@eventara.invalid",
     "STORAGE_PUBLIC_URL": "http://localhost:8787/uploads"
+  },
+
+  // Postgres (Supabase in production). Locally: the Docker Postgres from docker-compose.yml.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000", // PLACEHOLDER
+      "localConnectionString": "postgres://postgres:postgres@localhost:5432/eventara"
+    }
+  ],
+
+  // Image uploads (replaces S3 + CloudFront).
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "eventara-uploads" }],
+
+  // Background jobs (replaces SQS and the worker Lambda). Retries and delays are tuned in the queues step.
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "eventara-jobs" }],
+    "consumers": [
+      {
+        "queue": "eventara-jobs",
+        "max_batch_size": 10,
+        "max_retries": 3,
+        "dead_letter_queue": "eventara-jobs-dlq"
+      }
+    ]
+  },
+
+  // Rate limits, OTPs and reset tokens (replaces Redis).
+  "durable_objects": {
+    "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimiter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiter"] }],
+
+  // Transactional email (replaces SES). The sender is a placeholder until the domain is onboarded.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@eventara.invalid"] }],
+
+  // Replaces the five EventBridge schedules: see src/jobs/schedules.ts.
+  "triggers": {
+    "crons": ["*/15 * * * *", "*/5 * * * *", "0 0 * * *"]
   }
 }

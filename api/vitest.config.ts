@@ -16,6 +16,10 @@ export default defineConfig({
       wrangler: { configPath: "./wrangler.jsonc" },
       miniflare: {
         bindings: secrets,
+        // The Docker Postgres from docker-compose.yml, or a CI service container.
+        hyperdrives: {
+          HYPERDRIVE: process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/eventara",
+        },
       },
     }),
   ],
