@@ -10,6 +10,7 @@ feedback and analytics.
 | Admin dashboard | [`client/`](client/README.md) | Next.js 16, React 19, Tailwind, shadcn/ui |
 | Participant site | [`client-participant/`](client-participant/README.md) | Next.js 16, React 19, Tailwind |
 | AWS infrastructure | [`infra/`](#deploying-to-aws) | Terraform |
+| API on Cloudflare (in progress) | [`api/`](api/README.md) | Hono on Workers, Hyperdrive, Queues, R2, Durable Objects |
 
 ## Architecture
 
