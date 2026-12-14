@@ -46,7 +46,7 @@ CI runs the same three on every pull request that touches `api/`.
 ```text
 src/index.ts              Worker entry: fetch, queue and scheduled handlers, Durable Object exports
 src/app.ts                Hono app: security headers, CORS, / and /health; route modules mount here
-src/http.ts               Error responses in main.py's shapes (404, 422, 500)
+src/http.ts               Error responses in main.py's shapes (422, 500) and Starlette's (404, 405)
 src/config.ts             Settings from Wrangler vars, with the Python settings' rules
 src/jobs/queue.ts         Job producer and consumer; handlers register by job type
 src/jobs/schedules.ts     Crons → jobs (the five EventBridge schedules)

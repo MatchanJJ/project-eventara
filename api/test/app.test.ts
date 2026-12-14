@@ -2,7 +2,7 @@ import { exports } from "cloudflare:workers";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { describe, expect, it } from "vitest";
-import { notFound, onError, RequestValidationError } from "../src/http";
+import { onError, RequestValidationError, routingError } from "../src/http";
 
 const get = (path: string, init?: RequestInit) => exports.default.fetch(`http://api.test${path}`, init);
 
@@ -22,10 +22,53 @@ describe("routes kept from main.py", () => {
     expect(await (await get("/health")).json()).toEqual({ status: "ok" });
   });
 
-  it("an unknown path is a 404 in main.py's shape", async () => {
-    const res = await get("/nope");
-    expect(res.status).toBe(404);
-    expect(await res.json()).toEqual({ success: false, message: "Not Found" });
+});
+
+// Starlette raises these before main.py's handler sees them, so they keep its {"detail": ...} body.
+// Captured from server/main.py with TestClient on 2026-12-14.
+describe("routing errors match FastAPI", () => {
+  it("an unknown path is a 404", async () => {
+    for (const method of ["GET", "PUT"]) {
+      const res = await get("/nope", { method });
+      expect(res.status).toBe(404);
+      expect(await res.json()).toEqual({ detail: "Not Found" });
+    }
+  });
+
+  it("a known path with the wrong method is a 405 with Allow", async () => {
+    for (const [method, path] of [["POST", "/health"], ["DELETE", "/"]] as const) {
+      const res = await get(path, { method });
+      expect(res.status).toBe(405);
+      expect(res.headers.get("allow")).toBe("GET");
+      expect(await res.json()).toEqual({ detail: "Method Not Allowed" });
+    }
+  });
+
+  it("HEAD on a GET route is a 405 with no body", async () => {
+    const res = await get("/health", { method: "HEAD" });
+    expect(res.status).toBe(405);
+    expect(res.headers.get("allow")).toBe("GET");
+    expect(await res.text()).toBe("");
+  });
+
+  it("an OPTIONS that is not a preflight is a 405", async () => {
+    for (const headers of [{}, { Origin: "http://localhost:3000" }] as Record<string, string>[]) {
+      const res = await get("/health", { method: "OPTIONS", headers });
+      expect(res.status).toBe(405);
+      expect(await res.json()).toEqual({ detail: "Method Not Allowed" });
+    }
+  });
+
+  it("routes with path parameters count, and middleware does not", async () => {
+    const app = new Hono();
+    app.use(async (_c, next) => next());
+    app.get("/events/:id", (c) => c.text("ok"));
+    app.patch("/events/:id", (c) => c.text("ok"));
+    app.notFound(routingError(app));
+    const res = await app.request("/events/42", { method: "DELETE" });
+    expect(res.status).toBe(405);
+    expect(res.headers.get("allow")).toBe("GET, PATCH");
+    expect((await app.request("/venues/42")).status).toBe(404);
   });
 });
 
@@ -74,7 +117,7 @@ describe("error shapes", () => {
   app.get("/invalid", () => {
     throw new RequestValidationError([{ loc: ["query", "page"], msg: "Input should be greater than or equal to 1", type: "greater_than_equal" }]);
   });
-  app.notFound(notFound);
+  app.notFound(routingError(app));
   app.onError(onError);
   const run = (path: string, debug = "false") => app.request(path, {}, { DEBUG: debug } as unknown as Env);
 

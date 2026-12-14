@@ -1,4 +1,4 @@
-import type { Context, MiddlewareHandler } from "hono";
+import type { Context, Hono, MiddlewareHandler, NotFoundHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { isDebug } from "./config";
 
@@ -46,7 +46,33 @@ export function onError(err: Error, c: Context<{ Bindings: Env }>) {
   return c.json(body, 500);
 }
 
-/** Starlette's 404 body, passed through main.py's HTTPException handler. */
-export function notFound(c: Context) {
-  return c.json({ success: false, message: "Not Found" }, 404);
+/**
+ * Starlette's routing errors. They are raised before main.py's HTTPException handler can see
+ * them (it is registered for FastAPI's subclass), so they keep Starlette's {"detail": ...} body:
+ * 404 when no route has the path, 405 with an Allow header when routes have it for other methods.
+ */
+export function routingError(app: Hono<any>): NotFoundHandler {
+  return (c) => {
+    const allowed = allowedMethods(app, c.req.path);
+    if (allowed.length === 0) return c.json({ detail: "Not Found" }, 404);
+    return c.json({ detail: "Method Not Allowed" }, 405, { Allow: allowed.join(", ") });
+  };
+}
+
+/** The methods the app's routes (not its middleware, which is registered as ALL) declare for a path. */
+function allowedMethods(app: Hono<any>, path: string): string[] {
+  const methods = new Set(app.routes.map((r) => r.method).filter((m) => m !== "ALL"));
+  return [...methods].filter((method) => {
+    const [matches] = app.router.match(method, path);
+    return matches.some(([[, route]]) => route.method === method);
+  });
+}
+
+/**
+ * Starlette routes HEAD only to routes that declare it, so HEAD on a GET route is a 405 there,
+ * where Hono would answer it from the GET handler. Send HEAD to the routing error instead.
+ */
+export function headAsDeclared(app: Hono<any>): MiddlewareHandler {
+  const answer = routingError(app);
+  return async (c, next) => (c.req.method === "HEAD" ? answer(c) : next());
 }
