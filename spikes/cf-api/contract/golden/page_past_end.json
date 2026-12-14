@@ -1,0 +1,20 @@
+{
+  "request": {
+    "params": {
+      "page": 9
+    }
+  },
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Events retrieved successfully.",
+    "data": {
+      "events": [],
+      "total": 5,
+      "page": 9,
+      "page_size": 9,
+      "total_pages": 1,
+      "events_type": "upcoming"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "request": {
+    "params": {
+      "page_size": 0
+    }
+  },
+  "status": 422,
+  "body": {
+    "success": false,
+    "message": "Validation failed.",
+    "errors": [
+      {
+        "loc": [
+          "query",
+          "page_size"
+        ],
+        "msg": "Input should be greater than or equal to 1",
+        "type": "greater_than_equal"
+      }
+    ]
+  }
+}

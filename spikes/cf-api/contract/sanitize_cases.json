@@ -1,0 +1,335 @@
+{
+  "nh3_version": "0.3.5",
+  "cases": [
+    {
+      "kind": "editor",
+      "input": "Hello world",
+      "sanitize_html": "Hello world",
+      "strip_html": "Hello world"
+    },
+    {
+      "kind": "editor",
+      "input": "<p>Hello <strong>world</strong> &amp; friends</p>",
+      "sanitize_html": "<p>Hello <strong>world</strong> &amp; friends</p>",
+      "strip_html": "Hello world &amp; friends"
+    },
+    {
+      "kind": "editor",
+      "input": "<h2 class='title'>Agenda</h2><ul><li>Talk</li><li>Q&amp;A</li></ul>",
+      "sanitize_html": "<h2 class=\"title\">Agenda</h2><ul><li>Talk</li><li>Q&amp;A</li></ul>",
+      "strip_html": "AgendaTalkQ&amp;A"
+    },
+    {
+      "kind": "editor",
+      "input": "<p>Line<br>break</p><hr>",
+      "sanitize_html": "<p>Line<br>break</p><hr>",
+      "strip_html": "Linebreak"
+    },
+    {
+      "kind": "editor",
+      "input": "<pre><code>const x = 1 &lt; 2;</code></pre>",
+      "sanitize_html": "<pre><code>const x = 1 &lt; 2;</code></pre>",
+      "strip_html": "const x = 1 &lt; 2;"
+    },
+    {
+      "kind": "editor",
+      "input": "<table><thead><tr><th scope='col' colspan='2'>H</th></tr></thead><tbody><tr><td rowspan='2'>c</td></tr></tbody></table>",
+      "sanitize_html": "<table><thead><tr><th scope=\"col\" colspan=\"2\">H</th></tr></thead><tbody><tr><td rowspan=\"2\">c</td></tr></tbody></table>",
+      "strip_html": "Hc"
+    },
+    {
+      "kind": "editor",
+      "input": "<blockquote>Quote</blockquote><del>old</del><s>x</s><u>u</u><sub>2</sub><sup>3</sup>",
+      "sanitize_html": "<blockquote>Quote</blockquote><del>old</del><s>x</s><u>u</u><sub>2</sub><sup>3</sup>",
+      "strip_html": "Quoteoldxu23"
+    },
+    {
+      "kind": "editor",
+      "input": "<p><em>em</em> <i>i</i> <b>b</b></p><caption>c</caption>",
+      "sanitize_html": "<p><em>em</em> <i>i</i> <b>b</b></p>c",
+      "strip_html": "em i bc"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='https://example.com' title='t' target='_blank'>link</a>",
+      "sanitize_html": "<a href=\"https://example.com\" title=\"t\" target=\"_blank\" rel=\"noopener noreferrer\">link</a>",
+      "strip_html": "link"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='https://example.com' rel='nofollow'>rel replaced</a>",
+      "sanitize_html": "<a href=\"https://example.com\" rel=\"noopener noreferrer\">rel replaced</a>",
+      "strip_html": "rel replaced"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='javascript:alert(1)'>js link</a>",
+      "sanitize_html": "<a rel=\"noopener noreferrer\">js link</a>",
+      "strip_html": "js link"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='JaVaScRiPt:alert(1)'>mixed case js</a>",
+      "sanitize_html": "<a rel=\"noopener noreferrer\">mixed case js</a>",
+      "strip_html": "mixed case js"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='  javascript:alert(1)'>leading space js</a>",
+      "sanitize_html": "<a rel=\"noopener noreferrer\">leading space js</a>",
+      "strip_html": "leading space js"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='java&#x09;script:alert(1)'>entity tab js</a>",
+      "sanitize_html": "<a rel=\"noopener noreferrer\">entity tab js</a>",
+      "strip_html": "entity tab js"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='data:text/html;base64,PHNjcmlwdD4='>data link</a>",
+      "sanitize_html": "<a rel=\"noopener noreferrer\">data link</a>",
+      "strip_html": "data link"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='vbscript:msgbox(1)'>vbs</a>",
+      "sanitize_html": "<a rel=\"noopener noreferrer\">vbs</a>",
+      "strip_html": "vbs"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='mailto:a@example.com'>mail</a>",
+      "sanitize_html": "<a href=\"mailto:a@example.com\" rel=\"noopener noreferrer\">mail</a>",
+      "strip_html": "mail"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='/relative/path'>relative</a>",
+      "sanitize_html": "<a href=\"/relative/path\" rel=\"noopener noreferrer\">relative</a>",
+      "strip_html": "relative"
+    },
+    {
+      "kind": "link",
+      "input": "<a href='//evil.example'>protocol-relative</a>",
+      "sanitize_html": "<a href=\"//evil.example\" rel=\"noopener noreferrer\">protocol-relative</a>",
+      "strip_html": "protocol-relative"
+    },
+    {
+      "kind": "link",
+      "input": "<a onclick='alert(1)' href='https://ok.example'>onclick</a>",
+      "sanitize_html": "<a href=\"https://ok.example\" rel=\"noopener noreferrer\">onclick</a>",
+      "strip_html": "onclick"
+    },
+    {
+      "kind": "image",
+      "input": "<img src='https://example.com/a.png' alt='a' width='10' height='20' onerror='alert(1)'>",
+      "sanitize_html": "<img src=\"https://example.com/a.png\" alt=\"a\" width=\"10\" height=\"20\">",
+      "strip_html": ""
+    },
+    {
+      "kind": "image",
+      "input": "<img src='javascript:alert(1)'>",
+      "sanitize_html": "<img>",
+      "strip_html": ""
+    },
+    {
+      "kind": "image",
+      "input": "<img src=x onerror=alert(1)//>",
+      "sanitize_html": "<img src=\"x\">",
+      "strip_html": ""
+    },
+    {
+      "kind": "image",
+      "input": "<img src='data:image/png;base64,AAAA'>",
+      "sanitize_html": "<img>",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<script>alert(1)</script>after",
+      "sanitize_html": "after",
+      "strip_html": "after"
+    },
+    {
+      "kind": "attack",
+      "input": "<SCRIPT SRC=//evil.example/x.js></SCRIPT>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<style>body{display:none}</style>text",
+      "sanitize_html": "text",
+      "strip_html": "text"
+    },
+    {
+      "kind": "attack",
+      "input": "<iframe src='https://evil.example'></iframe>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<object data='x'></object><embed src='x'>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<svg onload=alert(1)><circle r=1></svg>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<math><mi xlink:href='javascript:alert(1)'>x</mi></math>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<form action='https://evil.example'><input name=a><button>go</button></form>",
+      "sanitize_html": "go",
+      "strip_html": "go"
+    },
+    {
+      "kind": "attack",
+      "input": "<div style='background:url(javascript:alert(1))'>styled div</div>",
+      "sanitize_html": "styled div",
+      "strip_html": "styled div"
+    },
+    {
+      "kind": "attack",
+      "input": "<p style='color:red' id='x' data-x='1'>attrs</p>",
+      "sanitize_html": "<p>attrs</p>",
+      "strip_html": "attrs"
+    },
+    {
+      "kind": "attack",
+      "input": "<p class='a b'>class kept</p>",
+      "sanitize_html": "<p class=\"a b\">class kept</p>",
+      "strip_html": "class kept"
+    },
+    {
+      "kind": "attack",
+      "input": "<base href='https://evil.example'><meta http-equiv='refresh' content='0'>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<link rel=stylesheet href=//evil.example/x.css>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<noscript><p title='</noscript><img src=x onerror=alert(1)>'></noscript>",
+      "sanitize_html": "&lt;p title='<img src=\"x\">'&gt;",
+      "strip_html": "&lt;p title=''&gt;"
+    },
+    {
+      "kind": "attack",
+      "input": "<template><script>alert(1)</script></template>",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "attack",
+      "input": "<textarea><script>alert(1)</script></textarea>",
+      "sanitize_html": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "strip_html": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+      "kind": "broken",
+      "input": "<p>unclosed <b>bold",
+      "sanitize_html": "<p>unclosed <b>bold</b></p>",
+      "strip_html": "unclosed bold"
+    },
+    {
+      "kind": "broken",
+      "input": "<<script>script>alert(1)<</script>/script>",
+      "sanitize_html": "&lt;/script&gt;",
+      "strip_html": "&lt;/script&gt;"
+    },
+    {
+      "kind": "broken",
+      "input": "<scr<script>ipt>alert(1)</script>",
+      "sanitize_html": "ipt&gt;alert(1)",
+      "strip_html": "ipt&gt;alert(1)"
+    },
+    {
+      "kind": "broken",
+      "input": "</p>stray close",
+      "sanitize_html": "<p></p>stray close",
+      "strip_html": "stray close"
+    },
+    {
+      "kind": "broken",
+      "input": "<!-- comment --><p>after comment</p>",
+      "sanitize_html": "<p>after comment</p>",
+      "strip_html": "after comment"
+    },
+    {
+      "kind": "broken",
+      "input": "<!--<img src=x onerror=alert(1)>-->",
+      "sanitize_html": "",
+      "strip_html": ""
+    },
+    {
+      "kind": "broken",
+      "input": "<![CDATA[<script>alert(1)</script>]]>",
+      "sanitize_html": "alert(1)]]&gt;",
+      "strip_html": "alert(1)]]&gt;"
+    },
+    {
+      "kind": "broken",
+      "input": "<p>a < b and c > d</p>",
+      "sanitize_html": "<p>a &lt; b and c &gt; d</p>",
+      "strip_html": "a &lt; b and c &gt; d"
+    },
+    {
+      "kind": "broken",
+      "input": "Tom & Jerry \"quotes\" 'apos'",
+      "sanitize_html": "Tom &amp; Jerry \"quotes\" 'apos'",
+      "strip_html": "Tom &amp; Jerry \"quotes\" 'apos'"
+    },
+    {
+      "kind": "broken",
+      "input": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "sanitize_html": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "strip_html": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+      "kind": "broken",
+      "input": "&#60;script&#62;",
+      "sanitize_html": "&lt;script&gt;",
+      "strip_html": "&lt;script&gt;"
+    },
+    {
+      "kind": "broken",
+      "input": "<p title=\"a&quot;b\">quote in attr</p>",
+      "sanitize_html": "<p>quote in attr</p>",
+      "strip_html": "quote in attr"
+    },
+    {
+      "kind": "broken",
+      "input": "emoji 🎉 and 日本語",
+      "sanitize_html": "emoji 🎉 and 日本語",
+      "strip_html": "emoji 🎉 and 日本語"
+    },
+    {
+      "kind": "broken",
+      "input": "<custom-tag>custom</custom-tag>",
+      "sanitize_html": "custom",
+      "strip_html": "custom"
+    },
+    {
+      "kind": "broken",
+      "input": "",
+      "sanitize_html": "",
+      "strip_html": ""
+    }
+  ]
+}

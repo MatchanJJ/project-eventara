@@ -1,0 +1,28 @@
+{
+  "bcrypt_version": "5.0.0",
+  "default_cost": 12,
+  "over_72_bytes": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+  "python_median_ms_by_cost": {
+    "10": 57.9,
+    "11": 115.5,
+    "12": 232.1
+  },
+  "vectors": [
+    {
+      "password": "correct horse battery staple",
+      "hash": "$2b$12$O1a5CIwt6z2Rcadm4yMX3eYZNI0GRo9fXgetlEz9yLWSa3IAxApEC"
+    },
+    {
+      "password": "Pässwörd-ñ-日本",
+      "hash": "$2b$12$U2wq4LogF17xDqd0FSk4XO6N4gBY151XkHmuFC5xA2frNOD/vMdxy"
+    },
+    {
+      "password": "123456",
+      "hash": "$2b$12$.Wj8tyWMfkgUFkSg3XdngOY3WIEZQRwdA3G4VF5zbNR0eEhKb8roq"
+    },
+    {
+      "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "hash": "$2b$12$Bv52ZxrHJNP5RDRUBYt.7.geXwIwvvYpLbfka0nYqllAaF2VRMeMy"
+    }
+  ]
+}
