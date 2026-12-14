@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { events } from "./events";
 import { DEFAULT_COST, hashString, PasswordTooLongError, verifyHash } from "./hashing";
+import { EmailServiceMailer } from "./mailer";
 import { candidates } from "./sanitize";
 import { QueryValidationError } from "./validation";
 
@@ -30,6 +31,18 @@ app.post("/spike/sanitize/:candidate", async (c) => {
   if (!candidate) return c.json({ success: false, message: "Unknown candidate" }, 404);
   const { value } = await c.req.json<{ value: string }>();
   return c.json({ sanitize_html: await candidate.sanitizeHtml(value), strip_html: await candidate.stripHtml(value) });
+});
+
+/** Sends one test email to SPIKE_MAIL_TO through Email Service. */
+app.post("/spike/email", async (c) => {
+  const mailer = new EmailServiceMailer(c.env.EMAIL, c.env.MAIL_FROM);
+  const sent = await mailer.send({
+    to: c.env.SPIKE_MAIL_TO,
+    subject: "Eventara Workers spike: test send",
+    text: "If you can read this, Cloudflare Email Service can send for Eventara.",
+    html: "<p>If you can read this, <strong>Cloudflare Email Service</strong> can send for Eventara.</p>",
+  });
+  return c.json({ success: true, messageId: sent.messageId });
 });
 
 // ── Errors, in the Python API's shapes (main.py) ─────────────────────────────
