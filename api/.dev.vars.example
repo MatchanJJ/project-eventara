@@ -1,0 +1,10 @@
+# Secrets for `wrangler dev` and the tests. Copy to .dev.vars and fill in.
+# In production each one is set with `wrangler secret put <NAME>`.
+# Generate keys with: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+JWT_ACCESS_TOKEN_SECRET=change-me
+JWT_REFRESH_TOKEN_SECRET=change-me
+JWT_VERIFICATION_TOKEN_SECRET=change-me
+ADMISSION_TOKEN_SECRET=change-me
+# The system administrator the seed creates.
+ADMIN_EMAIL=admin@example.test
+ADMIN_PASSWORD=change-me

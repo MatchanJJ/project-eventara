@@ -1,0 +1,23 @@
+// Eventara API on Cloudflare Workers. Nothing here is deployed yet: until the
+// domain and accounts exist, everything runs under `wrangler dev` and the tests.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eventara-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Plain settings. Secrets (JWT keys, admin seed) go in .dev.vars locally and
+  // `wrangler secret put` later: see .dev.vars.example.
+  "vars": {
+    "APP_NAME": "Eventara",
+    "APP_VERSION": "0.1.0",
+    "DEBUG": "false",
+    "ALLOWED_ORIGINS": "http://localhost:3000,http://localhost:3001",
+    "CORS_ORIGIN": "http://localhost:3001",
+    "DISPLAY_TIMEZONE": "Asia/Manila",
+    "MAIL_FROM": "noreply@eventara.invalid",
+    "STORAGE_PUBLIC_URL": "http://localhost:8787/uploads"
+  }
+}
