@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { events } from "./events";
 import { DEFAULT_COST, hashString, PasswordTooLongError, verifyHash } from "./hashing";
+import { candidates } from "./sanitize";
 import { QueryValidationError } from "./validation";
 
 const app = new Hono<{ Bindings: Env }>();
@@ -22,6 +23,13 @@ app.post("/spike/bcrypt/hash", async (c) => {
 app.post("/spike/bcrypt/verify", async (c) => {
   const { password, hash } = await c.req.json<{ password: string; hash: string }>();
   return c.json({ ok: await verifyHash(password, hash) });
+});
+
+app.post("/spike/sanitize/:candidate", async (c) => {
+  const candidate = candidates[c.req.param("candidate")];
+  if (!candidate) return c.json({ success: false, message: "Unknown candidate" }, 404);
+  const { value } = await c.req.json<{ value: string }>();
+  return c.json({ sanitize_html: await candidate.sanitizeHtml(value), strip_html: await candidate.stripHtml(value) });
 });
 
 // ── Errors, in the Python API's shapes (main.py) ─────────────────────────────
