@@ -1,0 +1,30 @@
+// Spike only: not deployed by CI. See README.md before deploying anything.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eventara-api-spike",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      // Placeholder. Replace with the id from `wrangler hyperdrive create` (README, step "Run it on Cloudflare").
+      "id": "00000000000000000000000000000000",
+      // Used by `wrangler dev` and the tests: a local Postgres loaded with contract/schema.sql and contract/seed.sql.
+      "localConnectionString": "postgres://postgres:postgres@localhost:5432/eventara_spike"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      // Placeholders until the domain is bought and onboarded to Email Service.
+      "allowed_sender_addresses": ["noreply@eventara.invalid"]
+    }
+  ],
+  "vars": {
+    "STORAGE_PUBLIC_URL": "https://cdn.example.test",
+    "MAIL_FROM": "noreply@eventara.invalid",
+    "SPIKE_MAIL_TO": "verified@eventara.invalid"
+  }
+}
