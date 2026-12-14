@@ -4,6 +4,14 @@ import worker from "../src/index";
 import { handlers, type Job } from "../src/jobs/queue";
 import { runSchedule, SCHEDULES } from "../src/jobs/schedules";
 import { mailer } from "../src/mail";
+import wranglerJsonc from "../wrangler.jsonc?raw";
+
+/** wrangler.jsonc as JSON: comments outside strings and trailing commas removed. */
+const wranglerConfig = JSON.parse(
+  wranglerJsonc
+    .replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_m, str: string | undefined) => str ?? "")
+    .replace(/("(?:\\.|[^"\\])*")|,(\s*[}\]])/g, (_m, str: string | undefined, close: string | undefined) => str ?? close!),
+) as { triggers: { crons: string[] } };
 
 // Each binding in wrangler.jsonc, working under Miniflare's local emulation.
 
@@ -64,12 +72,16 @@ describe("Queues (JOBS)", () => {
 });
 
 describe("Cron Triggers", () => {
-  it("each cron in wrangler.jsonc has a schedule, and enqueues its jobs", async () => {
+  it("the crons in wrangler.jsonc and the schedules are the same set", () => {
+    expect(wranglerConfig.triggers.crons.length).toBeGreaterThan(0);
+    expect(Object.keys(SCHEDULES).sort()).toEqual([...wranglerConfig.triggers.crons].sort());
+  });
+
+  it.each(Object.keys(SCHEDULES))("%s enqueues its jobs", async (cron) => {
     const sent: unknown[] = [];
     const fakeEnv = { JOBS: { send: async (job: unknown) => void sent.push(job) } } as unknown as Env;
-    await runSchedule(createScheduledController({ cron: "*/15 * * * *" }), fakeEnv);
-    expect(sent).toEqual(SCHEDULES["*/15 * * * *"]!.map((type) => ({ type })));
-    expect(Object.keys(SCHEDULES).sort()).toEqual(["*/15 * * * *", "*/5 * * * *", "0 0 * * *"].sort());
+    await runSchedule(createScheduledController({ cron }), fakeEnv);
+    expect(sent).toEqual(SCHEDULES[cron]!.map((type) => ({ type })));
   });
 
   it("runs through the Worker's scheduled handler", async () => {
