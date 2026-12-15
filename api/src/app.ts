@@ -19,6 +19,8 @@ app.use((c, next) => {
     origin: (origin) => (origins.includes("*") || origins.includes(origin) ? origin : null),
     credentials: true,
     allowMethods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
+    // Starlette's default: browsers may reuse a preflight for 10 minutes.
+    maxAge: 600,
   })(c, next);
 });
 
