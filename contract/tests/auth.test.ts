@@ -13,11 +13,15 @@ import { signInWith } from "../src/session.ts";
 
 const post = (path: string, json: unknown) => call("POST", path, { json });
 
-/** Runs a request and returns its reply with the first mail it sends to `to`. */
+/**
+ * Runs a request and returns its reply with the first mail it sends to `to`. Mail that was
+ * there before is skipped by id rather than by time, so a mail from the request just before
+ * (the login mail before a resend, say) is never taken for this one's.
+ */
 async function withMail(to: string, subject: RegExp, request: () => Promise<Reply>): Promise<[Reply, Mail]> {
-  const started = Date.now() - 1_000;
+  const seen = await mailbox.ids(to);
   const reply = await request();
-  return [reply, await mailbox.latest(to, { subject, after: started })];
+  return [reply, await mailbox.latest(to, { subject, skip: seen })];
 }
 
 const NEW_EMAIL = "new-person@example.com";
@@ -173,7 +177,8 @@ describe.runIf(runs("auth"))("auth", () => {
 
   describe("POST /auth/login/resend-otp", () => {
     it("mails a new code with a new token", async () => {
-      const login = await post("/auth/login", { email: USERS.volunteer.email, password: PASSWORD });
+      // Wait for the login mail first, so that it is skipped as mail that was there before.
+      const [login] = await withMail(USERS.volunteer.email, /login code/i, () => post("/auth/login", { email: USERS.volunteer.email, password: PASSWORD }));
       const token = (login.body as { verification_token: string }).verification_token;
       const [reply, mail] = await withMail(USERS.volunteer.email, /login code/i, () => post("/auth/login/resend-otp", { token }));
       await expectContract("auth", "resend-otp", reply);
