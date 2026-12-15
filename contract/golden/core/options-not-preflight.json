@@ -1,0 +1,10 @@
+{
+  "body": {
+    "detail": "Method Not Allowed"
+  },
+  "headers": {
+    "allow": "GET",
+    "content-type": "application/json"
+  },
+  "status": 405
+}

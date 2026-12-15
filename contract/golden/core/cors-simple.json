@@ -1,0 +1,15 @@
+{
+  "body": {
+    "status": "ok"
+  },
+  "cors": {
+    "allowCredentials": "true",
+    "allowHeaders": null,
+    "allowMethods": null,
+    "allowOrigin": "http://localhost:3000",
+    "maxAge": null,
+    "ok": true,
+    "varyOrigin": true
+  },
+  "status": 200
+}
