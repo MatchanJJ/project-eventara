@@ -18,7 +18,7 @@ env:
   PG_URL: postgres://postgres:postgres@localhost:5432
   # The suite resets only a local database named contract and a local Redis (src/guard.ts).
   CONTRACT_DATABASE_URL: postgres://postgres:postgres@localhost:5432/contract
-  CONTRACT_REDIS_URL: redis://localhost:6380
+  CONTRACT_REDIS_URL: redis://localhost:6380 # read by the suite and by scripts/python-api.sh
   WRANGLER_SEND_METRICS: "false"
 
 jobs:

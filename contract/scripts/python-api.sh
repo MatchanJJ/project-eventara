@@ -12,7 +12,14 @@ set -a
 set +a
 
 export DATABASE_URL="postgresql+asyncpg://$PG/${CONTRACT_DB:-contract}"
-export REDIS_HOST=localhost REDIS_PORT="${CONTRACT_REDIS_PORT:-6380}" # the suite's Redis, flushed per file
+# The suite's own Redis, flushed before each file: the same CONTRACT_REDIS_URL src/state.ts reads.
+redis_url="${CONTRACT_REDIS_URL:-redis://localhost:6380}"
+eval "$(node -e '
+  const u = new URL(process.argv[1]);
+  const q = (v) => "\x27" + v.replace(/\x27/g, "\x27\\\x27\x27") + "\x27";
+  console.log(`export REDIS_HOST=${q(u.hostname.replace(/^\[(.*)\]$/, "$1"))} REDIS_PORT=${q(u.port || "6379")}`);
+  console.log(`export REDIS_USERNAME=${q(decodeURIComponent(u.username))} REDIS_PASSWORD=${q(decodeURIComponent(u.password))}`);
+' "$redis_url")"
 export CORS_ORIGIN=http://localhost:3001
 export ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001
 export MAIL_PROVIDER=smtp MAIL_HOST=localhost MAIL_PORT=1025 MAIL_USER=contract MAIL_PASS=contract
