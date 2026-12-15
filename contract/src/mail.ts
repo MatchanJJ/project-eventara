@@ -1,8 +1,11 @@
 import { MAILPIT_URL, TARGET } from "./config.ts";
 
-// Where each API's mail can be read back. The Python API sends SMTP to Mailpit; the Worker
-// will send through the Email Service binding, which `wrangler dev` writes to files, and its
-// reader comes with the auth port (step 5).
+import { explorer } from "./explorer.ts";
+
+// Where each API's mail can be read back. The Python API sends SMTP to Mailpit. The Worker
+// sends through the Email Service binding, which `wrangler dev` keeps in memory and lists on
+// its local explorer API. That copy has only the HTML, so the suite relays it to Mailpit and
+// reads it back: Mailpit then derives the plain text the same way for both APIs.
 
 export type Mail = { id: string; to: string; subject: string; text: string; html: string };
 
@@ -63,15 +66,69 @@ const mailpit: Mailbox = {
   },
 };
 
-const notYet: Mailbox = {
-  clear: async () => {},
-  ids: async () => [],
-  latest: async () => {
-    throw new Error("Reading the Worker's mail comes with the auth port");
+type SentMail = { messageId: string; from: string; to: string[]; subject: string; sentAt: string };
+
+/** The mail the Worker has sent this dev session, newest first. */
+async function workerSent(): Promise<SentMail[]> {
+  const all: SentMail[] = [];
+  let cursor = "";
+  for (;;) {
+    const page = await explorer<SentMail[]>(`/local/email/sending?per_page=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`);
+    all.push(...page.result);
+    cursor = page.result_info?.cursor ?? "";
+    if (!page.result_info?.has_more || !cursor) break;
+  }
+  return all.sort((a, b) => Date.parse(b.sentAt) - Date.parse(a.sentAt));
+}
+
+// wrangler dev cannot delete its sent mail, so clear() remembers what was there.
+const cleared = new Set<string>();
+// The Mailpit copy of each relayed mail, by the Worker's Message-ID.
+const relayed = new Map<string, string>();
+
+async function relay(sent: SentMail): Promise<string> {
+  const known = relayed.get(sent.messageId);
+  if (known) return known;
+  const { result } = await explorer<SentMail & { html: string }>(`/local/email/sending?email_id=${encodeURIComponent(sent.messageId)}`);
+  const res = await fetch(`${MAILPIT_URL}/api/v1/send`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ From: { Email: result.from }, To: result.to.map((Email) => ({ Email })), Subject: result.subject, HTML: result.html }),
+  });
+  if (!res.ok) throw new Error(`Mailpit at ${MAILPIT_URL} answered ${res.status}`);
+  const { ID } = (await res.json()) as { ID: string };
+  relayed.set(sent.messageId, ID);
+  return ID;
+}
+
+const worker: Mailbox = {
+  async clear() {
+    for (const sent of await workerSent()) cleared.add(sent.messageId);
+    await mailpit.clear();
+    relayed.clear();
+  },
+
+  async ids(to) {
+    return (await workerSent()).filter((m) => m.to.includes(to) && !cleared.has(m.messageId)).map((m) => m.messageId);
+  },
+
+  async latest(to, { subject, after = 0, skip = [] } = {}) {
+    const deadline = Date.now() + 15_000;
+    while (Date.now() < deadline) {
+      const found = (await workerSent()).find(
+        (m) => m.to.includes(to) && !cleared.has(m.messageId) && Date.parse(m.sentAt) >= after && !skip.includes(m.messageId) && (!subject || subject.test(m.subject)),
+      );
+      if (found) {
+        const full = await mailpitMessage(await relay(found));
+        return { id: found.messageId, to, subject: found.subject, text: full.Text, html: full.HTML };
+      }
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
+    throw new Error(`No mail to ${to}${subject ? ` matching ${subject}` : ""} within 15 s`);
   },
 };
 
-export const mailbox: Mailbox = TARGET === "python" ? mailpit : notYet;
+export const mailbox: Mailbox = TARGET === "python" ? mailpit : worker;
 
 /** The six-digit code in a login or OTP mail. */
 export function otpOf(mail: Mail): string {
