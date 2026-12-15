@@ -1,0 +1,25 @@
+{
+  "body": {
+    "data": {
+      "age_group": "teen",
+      "alias": "pat_updated",
+      "bio": "Hello.",
+      "education_level": "senior_high_school_graduate",
+      "email": "participant@example.com",
+      "events_attended": [],
+      "first_name": "Patricia",
+      "gender": "male",
+      "image": null,
+      "last_name": "Participant",
+      "occupation": "Engineer",
+      "role": "participant",
+      "user_id": "<fixture:user:participant>"
+    },
+    "message": "User details retrieved successfully.",
+    "success": true
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

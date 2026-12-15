@@ -1,0 +1,62 @@
+{
+  "negative": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "query",
+            "attended_events_limit"
+          ],
+          "msg": "Input should be greater than or equal to 0",
+          "type": "greater_than_equal"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "notANumber": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "query",
+            "attended_events_limit"
+          ],
+          "msg": "Input should be a valid integer, unable to parse string as an integer",
+          "type": "int_parsing"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "tooLarge": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "query",
+            "attended_events_limit"
+          ],
+          "msg": "Input should be less than or equal to 50",
+          "type": "less_than_equal"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  }
+}

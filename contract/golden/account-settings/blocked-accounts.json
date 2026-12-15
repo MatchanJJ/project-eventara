@@ -1,0 +1,217 @@
+{
+  "graceExpired": {
+    "changePassword": {
+      "body": {
+        "message": "Password changed successfully. All active sessions have been invalidated.",
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "deletion": {
+      "body": {
+        "message": "Account deletion grace period has expired and the account is awaiting final deletion",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 403
+    },
+    "loginHistory": {
+      "body": {
+        "data": [],
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "myEvents": {
+      "body": {
+        "data": [],
+        "message": "Events retrieved successfully.",
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "profile": {
+      "body": {
+        "message": "Profile not found — onboarding must be completed before updating the profile",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 404
+    }
+  },
+  "inactive": {
+    "changePassword": {
+      "body": {
+        "message": "Account is inactive or has been deleted",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 403
+    },
+    "deletion": {
+      "body": {
+        "message": "Account is inactive or has been deleted",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 403
+    },
+    "loginHistory": {
+      "body": {
+        "data": [],
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "myEvents": {
+      "body": {
+        "message": "Account is inactive or has been deleted",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 403
+    },
+    "profile": {
+      "body": {
+        "message": "Account is inactive or has been deleted",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 403
+    }
+  },
+  "missing": {
+    "changePassword": {
+      "body": {
+        "message": "User not found",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 404
+    },
+    "deletion": {
+      "body": {
+        "message": "User not found",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 404
+    },
+    "loginHistory": {
+      "body": {
+        "data": [],
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "myEvents": {
+      "body": {
+        "message": "User not found",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 404
+    },
+    "profile": {
+      "body": {
+        "message": "User not found",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 404
+    }
+  },
+  "unverified": {
+    "changePassword": {
+      "body": {
+        "message": "Email must be verified before completing onboarding",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 403
+    },
+    "deletion": {
+      "body": {
+        "deletion_requested_at": "<now|naive>",
+        "deletion_scheduled_for": "<requested + 30 days>",
+        "grace_period_days": 30,
+        "message": "Account deletion scheduled. The account will be permanently deleted after the 30-day grace period unless the user logs in before then.",
+        "requested_by": "<fixture:user:unverified>",
+        "success": true,
+        "user_id": "<fixture:user:unverified>"
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 202
+    },
+    "loginHistory": {
+      "body": {
+        "data": [],
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "myEvents": {
+      "body": {
+        "data": [],
+        "message": "Events retrieved successfully.",
+        "success": true
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 200
+    },
+    "profile": {
+      "body": {
+        "message": "Profile not found — onboarding must be completed before updating the profile",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 404
+    }
+  }
+}

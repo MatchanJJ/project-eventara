@@ -12,12 +12,12 @@ export type Session = { access: string; refresh: string };
  * Returns the tokens from /auth/login/verify.
  */
 export async function signInWith(email: string, password = PASSWORD): Promise<Session> {
-  const started = Date.now() - 1_000;
+  const seen = await mailbox.ids(email);
   const login = await call("POST", "/auth/login", { json: { email, password } });
   if (login.status !== 200) throw new Error(`Login as ${email} answered ${login.status}: ${JSON.stringify(login.body)}`);
   const { verification_token } = login.body as { verification_token: string };
 
-  const code = otpOf(await mailbox.latest(email, { subject: /login code/i, after: started }));
+  const code = otpOf(await mailbox.latest(email, { subject: /login code/i, skip: seen }));
   const verify = await call("POST", "/auth/login/verify", { json: { token: verification_token, code } });
   if (verify.status !== 200) throw new Error(`Login code for ${email} answered ${verify.status}: ${JSON.stringify(verify.body)}`);
   const { access_token, refresh_token } = verify.body as { access_token: string; refresh_token: string };

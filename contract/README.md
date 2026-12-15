@@ -13,6 +13,7 @@ move.
 | `tests/core.test.ts` | `core` | `/`, `/health`, 404 and 405 bodies, HEAD and OPTIONS, the security headers, CORS |
 | `tests/routes.test.ts` | every module | The 133-route inventory from OpenAPI; the answer of each of the 110 secured routes to no token, a malformed token and a refresh token |
 | `tests/auth.test.ts` | `auth` | The ten `/auth` routes: success, refusals and validation, the mails they send, cookies, expired and forged tokens, lockout, the login rate limit |
+| `tests/account-settings.test.ts` | `account-settings` | The account settings under `/user`: profile and its update, my events and events attended, login history, password change, account deletion and its cancellation by signing in, and the refusals for inactive, unverified, deleted and missing accounts |
 
 The cases come from the scenarios in `server/tests/functional`, which test the use cases
 with mocked repositories; here they go through HTTP, the database and the mail server.
@@ -36,12 +37,16 @@ npm test
 
 ## Run it against the Worker
 
+Needs Docker and Node 22.19+, and no Cloudflare account.
+
 ```bash
-cd api
-cp .dev.vars.example .dev.vars
-CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://postgres:postgres@localhost:5432/contract \
-  npx wrangler dev --port 8787 &
-cd ../contract
+cd api && docker compose up -d && npm ci && cd ..   # Postgres on :5432
+cd contract
+npm ci
+scripts/tls.sh                  # certificate for Mailpit's STARTTLS
+docker compose up -d mailpit    # the Worker's mail is relayed here to be read
+scripts/database.sh             # the contract database, from api/db
+scripts/worker-api.sh &         # the Worker on :8787 under wrangler dev
 CONTRACT_TARGET=hono npm test   # only the modules in src/ported.ts; the rest are skipped
 ```
 
@@ -69,12 +74,18 @@ To port a module: record its cases from Python first, then add it to `HONO_PORTE
 - **State**: before each file, the database is emptied, the RBAC seed applied again and the
   fixtures inserted ([`src/fixtures.ts`](src/fixtures.ts): a verified account per role, and
   accounts that are unverified, inactive, deleted, locked or past their deletion grace
-  period). The API's own state is reset too (Redis for Python), or login rate limits
-  would carry over from the run before. Files run one at a time.
+  period). The API's own state is reset too, or login rate limits and codes would carry
+  over from the run before: Redis for Python, and for the Worker every table of every
+  Durable Object, through the local explorer API of `wrangler dev`
+  ([`src/explorer.ts`](src/explorer.ts)). Files run one at a time.
 - **Sessions** ([`src/session.ts`](src/session.ts)): sign in through `/auth/login`, the code
   in the login mail, and `/auth/login/verify`, once per run per user.
 - **Mail** ([`src/mail.ts`](src/mail.ts)): the Python API sends SMTP to Mailpit, which the
-  suite reads over its HTTP API. Reading the Worker's mail comes with the auth port.
+  suite reads over its HTTP API. The Worker sends through its Email binding, which
+  `wrangler dev` keeps in memory and lists on its explorer API with the HTML only; the suite
+  relays each mail to Mailpit and reads it back, so Mailpit derives the plain text of both
+  APIs' mail the same way. A test skips the mail that was there before its request by id,
+  never by time, so a mail still on its way from the request before is not taken for its own.
 - **Expired and forged tokens** ([`src/jwt.ts`](src/jwt.ts)): a real token re-signed with a
   past `exp`, or with the wrong key, using the development secrets both APIs share.
 

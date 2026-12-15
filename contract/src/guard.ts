@@ -22,14 +22,17 @@ export function databaseRefusal(url: string, env: Env = process.env): string | n
   return null;
 }
 
-/** Why the suite must not flush this Redis, or null when it may. */
-export function redisRefusal(url: string, env: Env = process.env): string | null {
+/** Why the suite must not reset a service at this URL (a Redis, or wrangler dev's Durable Objects), or null when it may. */
+export function localRefusal(url: string, env: Env = process.env): string | null {
   if (env[OVERRIDE] === "1") return null;
   const { hostname } = new URL(url);
   return LOCAL_HOSTS.has(hostname) ? null : `host ${hostname || "(none)"} is not localhost, 127.0.0.1 or ::1`;
 }
 
-export function assertResettable(what: "database" | "Redis", refusal: string | null) {
+/** Why the suite must not flush this Redis, or null when it may. */
+export const redisRefusal = localRefusal;
+
+export function assertResettable(what: "database" | "Redis" | "Durable Objects", refusal: string | null) {
   if (refusal) {
     throw new Error(`Refusing to reset the ${what}: ${refusal}. Set ${OVERRIDE}=1 to reset it anyway.`);
   }

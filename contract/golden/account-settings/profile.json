@@ -1,0 +1,52 @@
+{
+  "limitZero": {
+    "body": {
+      "data": {
+        "age_group": "adult",
+        "alias": "volunteer",
+        "bio": null,
+        "education_level": "bachelors_degree",
+        "email": "volunteer@example.com",
+        "events_attended": [],
+        "first_name": "Val",
+        "gender": "female",
+        "image": null,
+        "last_name": "Volunteer",
+        "occupation": null,
+        "role": "volunteer",
+        "user_id": "<fixture:user:volunteer>"
+      },
+      "message": "User details retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "volunteer": {
+    "body": {
+      "data": {
+        "age_group": "adult",
+        "alias": "volunteer",
+        "bio": null,
+        "education_level": "bachelors_degree",
+        "email": "volunteer@example.com",
+        "events_attended": [],
+        "first_name": "Val",
+        "gender": "female",
+        "image": null,
+        "last_name": "Volunteer",
+        "occupation": null,
+        "role": "volunteer",
+        "user_id": "<fixture:user:volunteer>"
+      },
+      "message": "User details retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  }
+}

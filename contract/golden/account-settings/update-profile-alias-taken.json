@@ -1,0 +1,10 @@
+{
+  "body": {
+    "message": "Alias 'volunteer' is already taken",
+    "success": false
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 409
+}

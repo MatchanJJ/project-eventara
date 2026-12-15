@@ -1,0 +1,107 @@
+{
+  "all": {
+    "body": {
+      "data": [
+        {
+          "browser": null,
+          "city": null,
+          "country": null,
+          "created_at": "<now|Z>",
+          "device_type": "desktop",
+          "id": "<uuid:1>",
+          "ip_address": "127.0.0.1",
+          "os": null,
+          "region": null,
+          "successful": true,
+          "user_agent": "node"
+        },
+        {
+          "browser": "Safari",
+          "city": null,
+          "country": null,
+          "created_at": "<now|Z>",
+          "device_type": "mobile",
+          "id": "<uuid:2>",
+          "ip_address": "127.0.0.1",
+          "os": "iOS",
+          "region": null,
+          "successful": true,
+          "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        }
+      ],
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "invalid": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "query",
+            "limit"
+          ],
+          "msg": "Input should be greater than or equal to 1",
+          "type": "greater_than_equal"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "limited": {
+    "body": {
+      "data": [
+        {
+          "browser": null,
+          "city": null,
+          "country": null,
+          "created_at": "<now|Z>",
+          "device_type": "desktop",
+          "id": "<uuid:1>",
+          "ip_address": "127.0.0.1",
+          "os": null,
+          "region": null,
+          "successful": true,
+          "user_agent": "node"
+        }
+      ],
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "otherUser": {
+    "body": {
+      "data": [
+        {
+          "browser": null,
+          "city": null,
+          "country": null,
+          "created_at": "<now|Z>",
+          "device_type": "desktop",
+          "id": "<uuid:3>",
+          "ip_address": "127.0.0.1",
+          "os": null,
+          "region": null,
+          "successful": true,
+          "user_agent": "node"
+        }
+      ],
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  }
+}

@@ -114,6 +114,12 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      # The suite relays the Worker's mail here to read it as it reads Python's (src/mail.ts).
+      # Only the HTTP API is used, so it needs no certificate.
+      mailpit:
+        image: axllent/mailpit
+        ports:
+          - 8025:8025
 
     steps:
       - uses: actions/checkout@v4
@@ -131,16 +137,13 @@ jobs:
       - name: Create the database from api/db
         run: contract/scripts/database.sh
 
+      # No account or secret: Hyperdrive points at the contract database, the secrets are the
+      # development ones in api/.dev.vars.example, and mail and Durable Objects stay local.
       - name: Start the Worker under wrangler dev
-        working-directory: api
-        env:
-          # Point Hyperdrive's local connection at the contract database.
-          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgres://postgres:postgres@localhost:5432/contract
         run: |
-          cp .dev.vars.example .dev.vars
-          npx wrangler dev --port 8787 > ../wrangler.log 2>&1 &
+          contract/scripts/worker-api.sh > wrangler.log 2>&1 &
           for i in $(seq 90); do curl -sf localhost:8787/health && exit 0; sleep 1; done
-          cat ../wrangler.log
+          cat wrangler.log
           exit 1
 
       - name: Run the contracts of the ported modules

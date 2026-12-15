@@ -1,9 +1,9 @@
-import { createExecutionContext, createMessageBatch, createScheduledController, env, getQueueResult, runDurableObjectAlarm } from "cloudflare:test";
+import { createExecutionContext, createMessageBatch, createScheduledController, env, getQueueResult, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it, vi } from "vitest";
 import worker from "../src/index";
 import { handlers, type Job } from "../src/jobs/queue";
 import { runSchedule, SCHEDULES } from "../src/jobs/schedules";
-import { mailer } from "../src/mail";
+import { mailer } from "../src/mail/mailer";
 import wranglerJsonc from "../wrangler.jsonc?raw";
 
 /** wrangler.jsonc as JSON: comments outside strings and trailing commas removed. */
@@ -25,19 +25,42 @@ describe("R2 (UPLOADS)", () => {
 });
 
 describe("Durable Object (RATE_LIMITER)", () => {
-  it("allows up to the limit in a window, then refuses", async () => {
+  it("counts hits in a fixed window and says when it ends", async () => {
     const stub = env.RATE_LIMITER.getByName("login:account:test");
-    const results = [];
-    for (let i = 0; i < 4; i++) results.push((await stub.hit(3, 60)).allowed);
-    expect(results).toEqual([true, true, true, false]);
+    const counts = [];
+    for (let i = 0; i < 3; i++) counts.push((await stub.hit(60)).count);
+    expect(counts).toEqual([1, 2, 3]);
+    expect((await stub.hit(60)).ttl).toBe(60);
   });
 
   it("starts a new window when the alarm fires", async () => {
     const stub = env.RATE_LIMITER.getByName("login:account:alarm");
-    await stub.hit(1, 60);
-    expect((await stub.hit(1, 60)).allowed).toBe(false);
+    await stub.hit(1);
+    expect((await stub.hit(1)).count).toBe(2);
+    await runInDurableObject(stub, (_instance, state) => {
+      state.storage.sql.exec("UPDATE rate_window SET resets_at = 0");
+    });
     expect(await runDurableObjectAlarm(stub)).toBe(true);
-    expect((await stub.hit(1, 60)).allowed).toBe(true);
+    expect((await stub.hit(1)).count).toBe(1);
+  });
+});
+
+describe("Durable Object (TOKEN_STORE)", () => {
+  it("hands out a secret once, as GETDEL does", async () => {
+    const stub = env.TOKEN_STORE.getByName("user-1");
+    await stub.put("otp", "first", 60);
+    await stub.put("otp", "second", 60);
+    expect(await stub.take("otp")).toBe("second");
+    expect(await stub.take("otp")).toBeNull();
+  });
+
+  it("does not hand out an expired secret", async () => {
+    const stub = env.TOKEN_STORE.getByName("user-2");
+    await stub.put("password_reset", "hash", 60);
+    await runInDurableObject(stub, (_instance, state) => {
+      state.storage.sql.exec("UPDATE secret SET expires_at = 0");
+    });
+    expect(await stub.take("password_reset")).toBeNull();
   });
 });
 

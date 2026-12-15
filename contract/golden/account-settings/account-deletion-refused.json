@@ -1,0 +1,72 @@
+{
+  "empty": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "current_password"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "emptyReason": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "reason"
+          ],
+          "msg": "String should have at least 1 character",
+          "type": "string_too_short"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "longReason": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "reason"
+          ],
+          "msg": "String should have at most 500 characters",
+          "type": "string_too_long"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "wrongPassword": {
+    "body": {
+      "message": "Invalid email or password",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  }
+}
