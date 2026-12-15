@@ -1,0 +1,22 @@
+{
+  "rightAfterWrong": {
+    "body": {
+      "message": "Invalid or expired verification code",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "wrong": {
+    "body": {
+      "message": "Invalid or expired verification code",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "body": {
+    "message": "Token has expired",
+    "success": false
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 401
+}

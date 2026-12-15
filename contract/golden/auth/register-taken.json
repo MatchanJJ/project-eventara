@@ -1,0 +1,10 @@
+{
+  "body": {
+    "message": "Email 'participant@example.com' is already registered",
+    "success": false
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 409
+}

@@ -1,0 +1,37 @@
+{
+  "body": {
+    "access_token": "<jwt>",
+    "message": "Login verified successfully.",
+    "refresh_token": "<jwt>",
+    "success": true,
+    "token_type": "bearer"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      {
+        "attributes": {
+          "httponly": true,
+          "max-age": "10800",
+          "path": "/",
+          "samesite": "lax",
+          "secure": true
+        },
+        "name": "access_token",
+        "value": "<jwt>"
+      },
+      {
+        "attributes": {
+          "httponly": true,
+          "max-age": "604800",
+          "path": "/",
+          "samesite": "lax",
+          "secure": true
+        },
+        "name": "refresh_token",
+        "value": "<jwt>"
+      }
+    ]
+  },
+  "status": 200
+}

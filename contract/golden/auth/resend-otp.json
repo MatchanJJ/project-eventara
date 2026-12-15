@@ -1,0 +1,12 @@
+{
+  "body": {
+    "debug_otp": null,
+    "message": "A new OTP has been sent to your email.",
+    "success": true,
+    "verification_token": "<jwt>"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

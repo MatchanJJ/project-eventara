@@ -1,0 +1,64 @@
+{
+  "afterwards": {
+    "body": {
+      "message": "Account is temporarily locked due to too many failed login attempts",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 423
+  },
+  "attempts": [
+    {
+      "body": {
+        "message": "Invalid email or password",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "message": "Invalid email or password",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "message": "Invalid email or password",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "message": "Invalid email or password",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "message": "Invalid email or password",
+        "success": false
+      },
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status": 401
+    }
+  ]
+}

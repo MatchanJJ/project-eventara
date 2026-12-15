@@ -1,0 +1,10 @@
+{
+  "body": {
+    "message": "Invalid refresh token or has been revoked",
+    "success": false
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 401
+}

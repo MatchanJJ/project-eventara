@@ -1,0 +1,110 @@
+{
+  "empty": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "email"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "password"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "accepted_terms_and_privacy_policy"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "notJson": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "reservedDomain": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "email"
+          ],
+          "msg": "value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email.",
+          "type": "value_error"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "shortPassword": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "password"
+          ],
+          "msg": "String should have at least 8 characters",
+          "type": "string_too_short"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "termsNotAccepted": {
+    "body": {
+      "email": "terms@example.com",
+      "message": "Registration successful. Please verify your email.",
+      "success": true,
+      "user_id": "<uuid:1>",
+      "verification_token": null
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 201
+  }
+}

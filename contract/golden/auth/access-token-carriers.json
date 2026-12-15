@@ -1,0 +1,52 @@
+{
+  "cookie": {
+    "body": {
+      "permissions": {
+        "event-feedback:create": true,
+        "event-participants:create": true,
+        "event-participants:delete": true,
+        "events:read": true
+      },
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "expired": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "forged": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "header": {
+    "body": {
+      "permissions": {
+        "event-feedback:create": true,
+        "event-participants:create": true,
+        "event-participants:delete": true,
+        "events:read": true
+      },
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  }
+}

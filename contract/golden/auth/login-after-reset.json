@@ -1,0 +1,13 @@
+{
+  "newPassword": 200,
+  "oldPassword": {
+    "body": {
+      "message": "Invalid email or password",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  }
+}

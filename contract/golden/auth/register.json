@@ -1,0 +1,13 @@
+{
+  "body": {
+    "email": "new-person@example.com",
+    "message": "Registration successful. Please verify your email.",
+    "success": true,
+    "user_id": "<uuid:1>",
+    "verification_token": null
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 201
+}
