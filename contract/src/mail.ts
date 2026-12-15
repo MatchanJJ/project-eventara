@@ -4,15 +4,39 @@ import { MAILPIT_URL, TARGET } from "./config.ts";
 // will send through the Email Service binding, which `wrangler dev` writes to files, and its
 // reader comes with the auth port (step 5).
 
-export type Mail = { to: string; subject: string; text: string; html: string };
+export type Mail = { id: string; to: string; subject: string; text: string; html: string };
+
+export type MailQuery = {
+  subject?: RegExp;
+  /** Ignore mail that arrived before this time (ms since the epoch). */
+  after?: number;
+  /** Ignore these mails: the ids() of an address before the request that sends a new one. */
+  skip?: string[];
+};
 
 export interface Mailbox {
   clear(): Promise<void>;
+  /** The ids of the mail to an address so far, to skip in latest(). */
+  ids(to: string): Promise<string[]>;
   /** The newest mail to an address, waiting for it to arrive. */
-  latest(to: string, options?: { subject?: RegExp; after?: number }): Promise<Mail>;
+  latest(to: string, query?: MailQuery): Promise<Mail>;
 }
 
 type MailpitSummary = { ID: string; Subject: string; Created: string; To: { Address: string }[] };
+
+/** Mail to an address in Mailpit, newest first. */
+async function mailpitSearch(to: string): Promise<MailpitSummary[]> {
+  const search = new URLSearchParams({ query: `to:"${to}"` });
+  const res = await fetch(`${MAILPIT_URL}/api/v1/search?${search}`);
+  if (!res.ok) throw new Error(`Mailpit at ${MAILPIT_URL} answered ${res.status}`);
+  return ((await res.json()) as { messages: MailpitSummary[] }).messages;
+}
+
+async function mailpitMessage(id: string): Promise<{ Text: string; HTML: string }> {
+  const res = await fetch(`${MAILPIT_URL}/api/v1/message/${id}`);
+  if (!res.ok) throw new Error(`Mailpit at ${MAILPIT_URL} answered ${res.status}`);
+  return (await res.json()) as { Text: string; HTML: string };
+}
 
 const mailpit: Mailbox = {
   async clear() {
@@ -20,16 +44,18 @@ const mailpit: Mailbox = {
     if (!res.ok) throw new Error(`Mailpit at ${MAILPIT_URL} answered ${res.status}`);
   },
 
-  async latest(to, { subject, after = 0 } = {}) {
+  async ids(to) {
+    return (await mailpitSearch(to)).map((m) => m.ID);
+  },
+
+  async latest(to, { subject, after = 0, skip = [] } = {}) {
     const deadline = Date.now() + 15_000;
     while (Date.now() < deadline) {
-      const search = new URLSearchParams({ query: `to:"${to}"` });
-      const res = await fetch(`${MAILPIT_URL}/api/v1/search?${search}`);
-      const { messages } = (await res.json()) as { messages: MailpitSummary[] };
-      const found = messages.find((m) => Date.parse(m.Created) >= after && (!subject || subject.test(m.Subject)));
+      const messages = await mailpitSearch(to);
+      const found = messages.find((m) => Date.parse(m.Created) >= after && !skip.includes(m.ID) && (!subject || subject.test(m.Subject)));
       if (found) {
-        const full = (await (await fetch(`${MAILPIT_URL}/api/v1/message/${found.ID}`)).json()) as { Text: string; HTML: string };
-        return { to, subject: found.Subject, text: full.Text, html: full.HTML };
+        const full = await mailpitMessage(found.ID);
+        return { id: found.ID, to, subject: found.Subject, text: full.Text, html: full.HTML };
       }
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
@@ -39,6 +65,7 @@ const mailpit: Mailbox = {
 
 const notYet: Mailbox = {
   clear: async () => {},
+  ids: async () => [],
   latest: async () => {
     throw new Error("Reading the Worker's mail comes with the auth port");
   },
