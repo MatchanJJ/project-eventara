@@ -15,6 +15,7 @@
     "db:setup": "node db/migrate.mjs --seed"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "hono": "^5.0.3",
     "postgres": "^4.3.0"
   },
