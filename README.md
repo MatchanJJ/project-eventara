@@ -11,6 +11,7 @@ feedback and analytics.
 | Participant site | [`client-participant/`](client-participant/README.md) | Next.js 16, React 19, Tailwind |
 | AWS infrastructure | [`infra/`](#deploying-to-aws) | Terraform |
 | API on Cloudflare (in progress) | [`api/`](api/README.md) | Hono on Workers, Hyperdrive, Queues, R2, Durable Objects |
+| API contract tests | [`contract/`](contract/README.md) | Vitest over HTTP, against both APIs |
 
 ## Architecture
 
