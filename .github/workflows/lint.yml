@@ -37,6 +37,21 @@ jobs:
 
       - name: Tests (pytest)
         run: uv run pytest
+        # Settings are built when the app is imported, so the tests need these
+        # required values. They are dummies: no test reaches a database, Redis or mail server.
+        env:
+          DATABASE_URL: postgresql+asyncpg://ci:ci@localhost:5432/ci
+          JWT_ACCESS_TOKEN_SECRET: ci-access-secret
+          JWT_REFRESH_TOKEN_SECRET: ci-refresh-secret
+          JWT_VERIFICATION_TOKEN_SECRET: ci-verification-secret
+          CORS_ORIGIN: http://localhost:3001
+          ADMIN_EMAIL: admin@example.test
+          ADMIN_PASSWORD: ci-admin-password
+          MAIL_FROM: noreply@example.test
+          MAIL_HOST: localhost
+          MAIL_USER: ci
+          MAIL_PASS: ci
+          STORAGE_PUBLIC_URL: https://cdn.example.com
 
   client-lint:
     name: Client (eslint + prettier)
