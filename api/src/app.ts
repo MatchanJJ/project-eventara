@@ -4,6 +4,8 @@ import { authRoutes } from "./auth/routes";
 import { allowedOrigins } from "./config";
 import { createSql, type Sql } from "./db";
 import { headAsDeclared, onError, routingError, securityHeaders } from "./http";
+import { accountSettingsRoutes } from "./users/account-settings";
+import { profileRoutes } from "./users/profile";
 
 export type AppEnv = { Bindings: Env; Variables: { sql: Sql } };
 
@@ -52,6 +54,8 @@ app.get("/health", (c) => c.json({ status: "ok" }));
 
 // Route modules, mounted as they are ported.
 app.route("/auth", authRoutes);
+app.route("/user", accountSettingsRoutes);
+app.route("/user", profileRoutes);
 
 app.notFound(routingError(app));
 app.onError(onError);
