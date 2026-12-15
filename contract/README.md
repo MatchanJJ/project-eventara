@@ -82,5 +82,5 @@ To port a module: record its cases from Python first, then add it to `HONO_PORTE
 
 - The Worker sent no `Access-Control-Max-Age`; it now sends 600 like Starlette.
 - In the Python API, a wrong login code burns the code, so the right code fails afterwards.
-- `main.py`'s `HTTPException` handler drops the exception's headers, so the login rate
-  limiter's `Retry-After` never reaches clients. The contract records what clients get.
+- `main.py`'s `HTTPException` handler dropped the exception's headers, so `Retry-After` and
+  `WWW-Authenticate` never reached clients. Fixed in #76; the goldens include both.

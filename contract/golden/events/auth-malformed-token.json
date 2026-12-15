@@ -5,7 +5,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "DELETE /events/{event_id}/session/{session_id}": {
     "body": {
@@ -13,7 +13,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "DELETE /events/{event_id}/session/{session_id}/register": {
     "body": {
@@ -21,7 +21,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "DELETE /events/{event_id}/volunteers/{event_volunteer_id}": {
     "body": {
@@ -29,7 +29,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events": {
     "body": {
@@ -37,7 +37,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}": {
     "body": {
@@ -45,7 +45,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}/feedback": {
     "body": {
@@ -53,7 +53,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}/feedback/my-status": {
     "body": {
@@ -61,7 +61,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}/participants": {
     "body": {
@@ -69,7 +69,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}/session/{session_id}/my-qr": {
     "body": {
@@ -77,7 +77,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}/session/{session_id}/register": {
     "body": {
@@ -85,7 +85,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /events/{event_id}/volunteers": {
     "body": {
@@ -93,7 +93,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}": {
     "body": {
@@ -101,7 +101,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}/session/{session_id}": {
     "body": {
@@ -109,7 +109,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}/session/{session_id}/participants/{participant_id}": {
     "body": {
@@ -117,7 +117,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}/session/{session_id}/participants/{participant_id}/check-in": {
     "body": {
@@ -125,7 +125,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}/session/{session_id}/status": {
     "body": {
@@ -133,7 +133,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}/status": {
     "body": {
@@ -141,7 +141,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /events/{event_id}/volunteers/{event_volunteer_id}": {
     "body": {
@@ -149,7 +149,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events": {
     "body": {
@@ -157,7 +157,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/participants/check-in/qr": {
     "body": {
@@ -165,7 +165,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/{event_id}/banner": {
     "body": {
@@ -173,7 +173,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/{event_id}/feedback": {
     "body": {
@@ -181,7 +181,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/{event_id}/session": {
     "body": {
@@ -189,7 +189,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/{event_id}/session/{session_id}/register": {
     "body": {
@@ -197,7 +197,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/{event_id}/volunteers": {
     "body": {
@@ -205,7 +205,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /events/{event_id}/volunteers/apply": {
     "body": {
@@ -213,6 +213,6 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   }
 }

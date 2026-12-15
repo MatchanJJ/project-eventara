@@ -5,7 +5,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /volunteers/potential": {
     "body": {
@@ -13,7 +13,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /volunteers/{volunteer_id}": {
     "body": {
@@ -21,7 +21,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /volunteers": {
     "body": {
@@ -29,6 +29,6 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   }
 }

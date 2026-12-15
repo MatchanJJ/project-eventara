@@ -5,6 +5,6 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   }
 }

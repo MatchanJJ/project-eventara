@@ -5,7 +5,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /user-accounts/roles": {
     "body": {
@@ -13,7 +13,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /user-accounts/{user_id}": {
     "body": {
@@ -21,7 +21,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /user-accounts/{user_id}/email": {
     "body": {
@@ -29,7 +29,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /user-accounts/{user_id}/role": {
     "body": {
@@ -37,7 +37,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /user-accounts/{user_id}/account-deletion": {
     "body": {
@@ -45,7 +45,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /user-accounts/{user_id}/password-reset": {
     "body": {
@@ -53,6 +53,6 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   }
 }

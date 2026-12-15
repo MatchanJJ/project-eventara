@@ -5,7 +5,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /user-roles": {
     "body": {
@@ -13,7 +13,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /user-roles/{assignment_id}": {
     "body": {
@@ -21,7 +21,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /user-roles/{assignment_id}": {
     "body": {
@@ -29,7 +29,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /user-roles": {
     "body": {
@@ -37,6 +37,6 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   }
 }

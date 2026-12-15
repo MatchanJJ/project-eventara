@@ -5,7 +5,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "GET /volunteer-roles": {
     "body": {
@@ -13,7 +13,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "PATCH /volunteer-roles/{role_id}": {
     "body": {
@@ -21,7 +21,7 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   },
   "POST /volunteer-roles": {
     "body": {
@@ -29,6 +29,6 @@
       "success": false
     },
     "status": 401,
-    "wwwAuthenticate": null
+    "wwwAuthenticate": "Bearer"
   }
 }

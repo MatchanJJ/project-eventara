@@ -20,7 +20,8 @@
       "success": false
     },
     "headers": {
-      "content-type": "application/json"
+      "content-type": "application/json",
+      "www-authenticate": "Bearer"
     },
     "status": 401
   },
@@ -30,7 +31,8 @@
       "success": false
     },
     "headers": {
-      "content-type": "application/json"
+      "content-type": "application/json",
+      "www-authenticate": "Bearer"
     },
     "status": 401
   },
