@@ -60,6 +60,10 @@ To port a module: record its cases from Python first, then add it to `HONO_PORTE
   are replaced with placeholders that keep their format (`<jwt>`, `<uuid:1>`,
   `<now|Z>`, `<fixture:user:admin>`). Object keys are sorted. Cookies are parsed into
   name, value and attributes, since a browser ignores attribute order and case.
+- **Safety**: the resets below run only on a local database (localhost, 127.0.0.1 or ::1)
+  named `contract`, read from `CONTRACT_DATABASE_URL` rather than `DATABASE_URL`, and on a
+  local Redis ([`src/guard.ts`](src/guard.ts)). Anything else is refused unless
+  `CONTRACT_ALLOW_REMOTE_RESET=1` is set.
 - **State**: before each file, the database is emptied, the RBAC seed applied again and the
   fixtures inserted ([`src/fixtures.ts`](src/fixtures.ts): a verified account per role, and
   accounts that are unverified, inactive, deleted, locked or past their deletion grace
