@@ -1,10 +1,11 @@
 # The services the Python API needs for the contract suite, besides Postgres (api/docker-compose.yml).
 # Run scripts/tls.sh first: Mailpit offers STARTTLS with that certificate, which the API requires.
 services:
+  # On 6380, apart from a Redis a Python dev server uses on 6379: the suite flushes this one.
   redis:
     image: redis:7
     ports:
-      - "6379:6379"
+      - "6380:6379"
 
   mailpit:
     image: axllent/mailpit

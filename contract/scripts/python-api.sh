@@ -12,7 +12,7 @@ set -a
 set +a
 
 export DATABASE_URL="postgresql+asyncpg://$PG/${CONTRACT_DB:-contract}"
-export REDIS_HOST=localhost REDIS_PORT=6379
+export REDIS_HOST=localhost REDIS_PORT="${CONTRACT_REDIS_PORT:-6380}" # the suite's Redis, flushed per file
 export CORS_ORIGIN=http://localhost:3001
 export ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001
 export MAIL_PROVIDER=smtp MAIL_HOST=localhost MAIL_PORT=1025 MAIL_USER=contract MAIL_PASS=contract

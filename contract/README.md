@@ -28,7 +28,7 @@ cd server && uv sync && cd ..
 cd contract
 npm ci
 scripts/tls.sh                  # certificate for Mailpit's STARTTLS
-docker compose up -d            # Redis on :6379, Mailpit on :1025 and :8025
+docker compose up -d            # Redis on :6380, Mailpit on :1025 and :8025
 scripts/database.sh             # the contract database, from api/db
 scripts/python-api.sh &         # the Python API on :8000
 npm test
@@ -62,7 +62,8 @@ To port a module: record its cases from Python first, then add it to `HONO_PORTE
   name, value and attributes, since a browser ignores attribute order and case.
 - **Safety**: the resets below run only on a local database (localhost, 127.0.0.1 or ::1)
   named `contract`, read from `CONTRACT_DATABASE_URL` rather than `DATABASE_URL`, and on a
-  local Redis ([`src/guard.ts`](src/guard.ts)). Anything else is refused unless
+  local Redis, by default the suite's own on :6380 (`CONTRACT_REDIS_URL`), never a dev
+  server's on :6379 ([`src/guard.ts`](src/guard.ts)). Anything else is refused unless
   `CONTRACT_ALLOW_REMOTE_RESET=1` is set.
 - **State**: before each file, the database is emptied, the RBAC seed applied again and the
   fixtures inserted ([`src/fixtures.ts`](src/fixtures.ts): a verified account per role, and
