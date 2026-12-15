@@ -1,0 +1,218 @@
+{
+  "DELETE /events/{event_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "DELETE /events/{event_id}/session/{session_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "DELETE /events/{event_id}/session/{session_id}/register": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "DELETE /events/{event_id}/volunteers/{event_volunteer_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}/feedback": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}/feedback/my-status": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}/participants": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}/session/{session_id}/my-qr": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}/session/{session_id}/register": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /events/{event_id}/volunteers": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}/session/{session_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}/session/{session_id}/participants/{participant_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}/session/{session_id}/participants/{participant_id}/check-in": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}/session/{session_id}/status": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}/status": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "PATCH /events/{event_id}/volunteers/{event_volunteer_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/participants/check-in/qr": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/{event_id}/banner": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/{event_id}/feedback": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/{event_id}/session": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/{event_id}/session/{session_id}/register": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/{event_id}/volunteers": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /events/{event_id}/volunteers/apply": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  }
+}

@@ -1,0 +1,667 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/demographics",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/historical",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/logistics/overview/{event_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/logistics/registrations/{event_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/logistics/timeline",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/logistics/volunteers/{event_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/ongoing",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/performance/event",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/performance/historical",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/analytics/performance/ongoing",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/app-feedback",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/app-feedback",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/app-feedback/users-per-week",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/audit-logs",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/auth/forgot-password",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login/resend-otp",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login/verify",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/logout",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/refresh",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/resend-verification",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/auth/reset-password/{token}",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/auth/verify/{token}",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/dashboard",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/events/{event_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/{event_id}/banner",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}/feedback",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/{event_id}/feedback",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}/feedback/my-status",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}/participants",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/{event_id}/session",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/events/{event_id}/session/{session_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}/session/{session_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}/session/{session_id}/my-qr",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}/session/{session_id}/participants/{participant_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}/session/{session_id}/participants/{participant_id}/check-in",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/events/{event_id}/session/{session_id}/register",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}/session/{session_id}/register",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/{event_id}/session/{session_id}/register",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}/session/{session_id}/status",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}/status",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/{event_id}/volunteers",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/{event_id}/volunteers",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/events/{event_id}/volunteers/{event_volunteer_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/events/{event_id}/volunteers/{event_volunteer_id}",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/{event_id}/volunteers/apply",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/events/participants/check-in/qr",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/events/public",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/events/public/{event_id}",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/events/public/home",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/features",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/features",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/features/{feature_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/features/{feature_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/features/{feature_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/queues",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/queues/dlq",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/queues/dlq",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/queues/dlq/{job_id}",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/queues/dlq/{job_id}/retry",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/roles",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/roles",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/roles/{role_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/roles/{role_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/roles/{role_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-accounts",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-accounts/{user_id}",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user-accounts/{user_id}/account-deletion",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/user-accounts/{user_id}/email",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user-accounts/{user_id}/password-reset",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/user-accounts/{user_id}/role",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-accounts/roles",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-grants",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user-grants",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/user-grants/{grant_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-grants/features",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-roles",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user-roles",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/user-roles/{assignment_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user-roles/{assignment_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/user-roles/{assignment_id}",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user/account-deletion",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user/change-password",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user/check-alias",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user/login-history",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user/me/permissions",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/user/onboard",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user/profile",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/user/profile",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/user/profile/avatar",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user/profile/events-attended",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/user/profile/my-events",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/venues/{venue_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/{venue_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/venues/{venue_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/{venue_id}/capacity",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/venues/{venue_id}/image",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/{venue_id}/ratings",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/venues/{venue_id}/ratings",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/{venue_id}/ratings/average",
+    "secured": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/venues/{venue_id}/ratings/me",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/{venue_id}/ratings/me",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/venues/{venue_id}/ratings/me",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/{venue_id}/ratings/public",
+    "secured": false
+  },
+  {
+    "method": "POST",
+    "path": "/venues/community",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/venues/community/{venue_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/venues/community/{venue_id}",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/venues/official",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/venues/public/community",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/venues/public/community/{venue_id}",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/venues/public/partners",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/venues/public/partners/{venue_id}",
+    "secured": false
+  },
+  {
+    "method": "GET",
+    "path": "/volunteer-applications",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/volunteer-applications",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/volunteer-applications/{application_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/volunteer-applications/{application_id}/review",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/volunteer-applications/me",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/volunteer-roles",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/volunteer-roles",
+    "secured": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/volunteer-roles/{role_id}",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/volunteer-roles/{role_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/volunteers",
+    "secured": true
+  },
+  {
+    "method": "POST",
+    "path": "/volunteers",
+    "secured": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/volunteers/{volunteer_id}",
+    "secured": true
+  },
+  {
+    "method": "GET",
+    "path": "/volunteers/potential",
+    "secured": true
+  }
+]

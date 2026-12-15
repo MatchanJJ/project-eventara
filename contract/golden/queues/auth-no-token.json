@@ -1,0 +1,42 @@
+{
+  "DELETE /queues/dlq": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "DELETE /queues/dlq/{job_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /queues": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "GET /queues/dlq": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  },
+  "POST /queues/dlq/{job_id}/retry": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  }
+}

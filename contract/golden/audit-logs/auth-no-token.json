@@ -1,0 +1,10 @@
+{
+  "GET /audit-logs": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": null
+  }
+}
