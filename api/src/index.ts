@@ -3,6 +3,7 @@ import { consume, type Job } from "./jobs/queue";
 import { runSchedule } from "./jobs/schedules";
 
 export { RateLimiter } from "./durable/rate-limiter";
+export { TokenStore } from "./durable/token-store";
 
 export default {
   fetch: app.fetch,

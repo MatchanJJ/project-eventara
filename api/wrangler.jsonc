@@ -48,11 +48,17 @@
     ]
   },
 
-  // Rate limits, OTPs and reset tokens (replaces Redis).
+  // Rate limits, and login codes and reset tokens (replaces Redis).
   "durable_objects": {
-    "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimiter" }]
+    "bindings": [
+      { "name": "RATE_LIMITER", "class_name": "RateLimiter" },
+      { "name": "TOKEN_STORE", "class_name": "TokenStore" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiter"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RateLimiter"] },
+    { "tag": "v2", "new_sqlite_classes": ["TokenStore"] }
+  ],
 
   // Transactional email (replaces SES). The sender is a placeholder until the domain is onboarded.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@eventara.invalid"] }],
