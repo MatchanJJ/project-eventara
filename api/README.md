@@ -13,8 +13,9 @@ Cloudflare service.
 | `HYPERDRIVE` | Hyperdrive → Supabase Postgres | RDS | The Docker Postgres in `docker-compose.yml` (`localConnectionString`) |
 | `UPLOADS` | R2 | S3 + CloudFront | Files under `.wrangler/state` |
 | `JOBS` | Queues, with `eventara-jobs-dlq` | SQS + worker Lambda | In-process queue; the consumer runs in the same Worker |
-| `RATE_LIMITER` | Durable Objects | Redis (ElastiCache) | SQLite under `.wrangler/state` |
-| `EMAIL` | Email Service | SES | Messages written to `.wrangler/tmp/email/` |
+| `RATE_LIMITER` | Durable Objects: one fixed-window counter per IP or account | Redis rate-limit keys (ElastiCache) | SQLite under `.wrangler/state` |
+| `TOKEN_STORE` | Durable Objects: one per user, holding its login code and reset token | Redis OTP and reset-token keys | SQLite under `.wrangler/state` |
+| `EMAIL` | Email Service | SES | Kept in memory; listed at `/cdn-cgi/local/explorer/api/local/email/sending` |
 | Cron Triggers | Cron Triggers | EventBridge Scheduler | `curl "localhost:8787/__scheduled?cron=*/5+*+*+*+*"` with `--test-scheduled` |
 
 ## Run it
@@ -90,8 +91,17 @@ src/http.ts               Error responses in main.py's shapes (422, 500) and Sta
 src/config.ts             Settings from Wrangler vars, with the Python settings' rules
 src/jobs/queue.ts         Job producer and consumer; handlers register by job type
 src/jobs/schedules.ts     Crons → jobs (the five EventBridge schedules)
+src/validation.ts         Request bodies and query parameters, with pydantic's 422 details
+src/email-address.ts      EmailStr: email-validator's checks and normalization
+src/db.ts                 postgres.js over Hyperdrive, and datetimes in pydantic's ISO format
+src/audit.ts              audit_logs rows, written after the response
+src/security/             JWTs as PyJWT checks them, the token types, bcrypt, login codes
+src/auth/                 /auth routes, sessions and cookies, the current user
+src/users/                /user account settings and permissions, shared user queries
 src/durable/rate-limiter.ts  Fixed-window counter Durable Object
-src/mail.ts               Mailer interface + Email Service implementation
+src/durable/token-store.ts   Expiring single-use secrets (login codes, reset tokens) Durable Object
+src/mail/mailer.ts        Mailer interface + Email Service implementation
+src/mail/auth-templates.ts  The auth mails, the same HTML as server/app/core/email_template
 db/                       SQL migrations and seeds, their runner, generator and drift check
 ```
 
