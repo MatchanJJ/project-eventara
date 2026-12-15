@@ -16,7 +16,9 @@ permissions:
 
 env:
   PG_URL: postgres://postgres:postgres@localhost:5432
-  DATABASE_URL: postgres://postgres:postgres@localhost:5432/contract
+  # The suite resets only a local database named contract and a local Redis (src/guard.ts).
+  CONTRACT_DATABASE_URL: postgres://postgres:postgres@localhost:5432/contract
+  CONTRACT_REDIS_URL: redis://localhost:6380
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
@@ -39,7 +41,7 @@ jobs:
       redis:
         image: redis:7
         ports:
-          - 6379:6379
+          - 6380:6379 # the suite's own port, as in contract/docker-compose.yml
 
     steps:
       - uses: actions/checkout@v4
