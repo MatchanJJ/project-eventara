@@ -1,5 +1,6 @@
 import type { Context, Hono, MiddlewareHandler, NotFoundHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
+import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { isDebug } from "./config";
 
 /** The headers server/app/core/security/headers.py adds to every response. */
@@ -25,6 +26,20 @@ export const securityHeaders: MiddlewareHandler = async (c, next) => {
 /** One item of a 422, as main.py's validation handler returns it with DEBUG off. */
 export type ValidationErrorItem = { loc: (string | number)[]; msg: string; type: string };
 
+/**
+ * FastAPI's HTTPException(status_code, detail, headers): answers {success: false, message}
+ * with the given status, and headers such as Retry-After or WWW-Authenticate.
+ */
+export class ApiError extends Error {
+  constructor(
+    readonly status: ContentfulStatusCode,
+    message: string,
+    readonly headers: Record<string, string> = {},
+  ) {
+    super(message);
+  }
+}
+
 /** Throw to answer 422 with {success: false, message: "Validation failed.", errors}. */
 export class RequestValidationError extends Error {
   constructor(readonly errors: ValidationErrorItem[]) {
@@ -33,9 +48,12 @@ export class RequestValidationError extends Error {
 }
 
 /** Error responses in the shapes main.py uses, so the frontends see no difference. */
-export function onError(err: Error, c: Context<{ Bindings: Env }>) {
+export function onError(err: Error, c: Context<any>) {
   if (err instanceof RequestValidationError) {
     return c.json({ success: false, message: "Validation failed.", errors: err.errors }, 422);
+  }
+  if (err instanceof ApiError) {
+    return c.json({ success: false, message: err.message }, err.status, err.headers);
   }
   if (err instanceof HTTPException) {
     return c.json({ success: false, message: err.message }, err.status);
