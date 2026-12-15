@@ -3,6 +3,6 @@
     "message": "Too many login attempts for this account. Try again in <seconds> second(s).",
     "success": false
   },
-  "retryAfter": null,
+  "retryAfter": "<seconds>",
   "status": 429
 }

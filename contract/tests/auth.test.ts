@@ -160,11 +160,12 @@ describe.runIf(runs("auth"))("auth", () => {
       const seconds = Number(/in (\d+) second/.exec(message)?.[1]);
       expect(seconds).toBeGreaterThan(0);
       expect(seconds).toBeLessThanOrEqual(60);
-      // main.py's HTTPException handler drops the exception's headers, so the Retry-After the
-      // rate limiter sets never reaches the client; the contract records what clients get.
+      // Retry-After and the message carry the same remaining seconds. Both become <seconds>
+      // when they agree; a Retry-After that is missing or differs stays as it is and fails.
+      const retryAfter = limited.headers["retry-after"];
       await expectContract("auth", "login-rate-limited", {
         status: limited.status,
-        retryAfter: limited.headers["retry-after"] ?? null,
+        retryAfter: retryAfter === String(seconds) ? "<seconds>" : (retryAfter ?? null),
         body: { ...(limited.body as object), message: message.replace(String(seconds), "<seconds>") },
       });
     });
