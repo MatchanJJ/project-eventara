@@ -18,6 +18,22 @@ jobs:
         working-directory: api
     env:
       WRANGLER_SEND_METRICS: "false"
+      # Read by db/migrate.mjs and, as Hyperdrive's local database, by the tests.
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/eventara
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: eventara
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +50,12 @@ jobs:
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Apply the migrations and seeds
+        run: npm run db:setup
+
+      - name: Apply them again (a second run changes nothing)
+        run: npm run db:setup
 
       - name: Tests in workerd
         run: npm test

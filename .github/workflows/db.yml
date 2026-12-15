@@ -1,0 +1,76 @@
+name: Database (migrations vs models)
+
+# The SQL migrations in api/db must build the same database as the Python server's
+# SQLAlchemy models and RBAC seed, so this runs when either side changes.
+on:
+  pull_request:
+    paths:
+      - "api/db/**"
+      - "server/app/infrastructure/database/**"
+      - "server/app/domain/entities/**"
+      - "server/seeds/**"
+      - "server/pyproject.toml"
+      - "server/uv.lock"
+      - ".github/workflows/db.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Migrations match the models
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install the server's dependencies
+        run: uv sync
+        working-directory: server
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install the API's dependencies
+        run: npm ci
+
+      - name: The generator reproduces the committed RBAC seed
+        working-directory: .
+        run: |
+          uv run --project server python api/db/generate.py rbac
+          git diff --exit-code api/db/seeds
+
+      - name: Compare a database built from the models with one built from the migrations
+        run: db/compare-with-models.sh
+        env:
+          PG_URL: postgres://postgres:postgres@localhost:5432
