@@ -1,0 +1,8 @@
+{
+  "links": [
+    "http://localhost:3001/verify/<jwt>",
+    "http://localhost:3001/verify/<jwt>"
+  ],
+  "subject": "Verify your Eventara email",
+  "text": "Confirm your email address to get started with Eventara. event ara ***************** Verify your email ***************** Thanks for signing up. Confirm your email address to activate your account. Verify Email Address ( http://localhost:3001/verify/<jwt> ) Button not working? Copy and paste this link into your browser: http://localhost:3001/verify/<jwt> This link expires in *24 hours*. You received this email because an action was performed on your Eventara account. If this wasn't you, you can safely ignore this message."
+}

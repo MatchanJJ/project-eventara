@@ -1,0 +1,20 @@
+{
+  "name": "eventara-api-contract",
+  "private": true,
+  "type": "module",
+  "description": "HTTP contract tests that run the same requests against the Python API and the Hono API",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "record": "vitest run --update",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "postgres": "^4.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "~4.1.12"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "DELETE /features/{feature_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /features": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /features/{feature_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "PATCH /features/{feature_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "POST /features": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  }
+}

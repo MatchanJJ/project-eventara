@@ -1,0 +1,34 @@
+{
+  "DELETE /user-grants/{grant_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /user-grants": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /user-grants/features": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "POST /user-grants": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  }
+}

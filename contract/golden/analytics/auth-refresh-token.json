@@ -1,0 +1,82 @@
+{
+  "GET /analytics/demographics": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/historical": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/logistics/overview/{event_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/logistics/registrations/{event_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/logistics/timeline": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/logistics/volunteers/{event_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/ongoing": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/performance/event": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/performance/historical": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /analytics/performance/ongoing": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  }
+}

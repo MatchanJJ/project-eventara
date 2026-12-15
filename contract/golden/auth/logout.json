@@ -1,0 +1,98 @@
+{
+  "again": {
+    "body": {
+      "message": "Logged out successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json",
+      "set-cookie": [
+        {
+          "attributes": {
+            "expires": "<http-date>",
+            "max-age": "0",
+            "path": "/",
+            "samesite": "lax"
+          },
+          "name": "access_token",
+          "value": "\"\""
+        },
+        {
+          "attributes": {
+            "expires": "<http-date>",
+            "max-age": "0",
+            "path": "/",
+            "samesite": "lax"
+          },
+          "name": "refresh_token",
+          "value": "\"\""
+        }
+      ]
+    },
+    "status": 200
+  },
+  "expired": {
+    "body": {
+      "message": "Logged out successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json",
+      "set-cookie": [
+        {
+          "attributes": {
+            "expires": "<http-date>",
+            "max-age": "0",
+            "path": "/",
+            "samesite": "lax"
+          },
+          "name": "access_token",
+          "value": "\"\""
+        },
+        {
+          "attributes": {
+            "expires": "<http-date>",
+            "max-age": "0",
+            "path": "/",
+            "samesite": "lax"
+          },
+          "name": "refresh_token",
+          "value": "\"\""
+        }
+      ]
+    },
+    "status": 200
+  },
+  "first": {
+    "body": {
+      "message": "Logged out successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json",
+      "set-cookie": [
+        {
+          "attributes": {
+            "expires": "<http-date>",
+            "max-age": "0",
+            "path": "/",
+            "samesite": "lax"
+          },
+          "name": "access_token",
+          "value": "\"\""
+        },
+        {
+          "attributes": {
+            "expires": "<http-date>",
+            "max-age": "0",
+            "path": "/",
+            "samesite": "lax"
+          },
+          "name": "refresh_token",
+          "value": "\"\""
+        }
+      ]
+    },
+    "status": 200
+  }
+}

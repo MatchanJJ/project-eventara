@@ -1,0 +1,7 @@
+{
+  "links": [
+    "http://localhost:3001"
+  ],
+  "subject": "Your Eventara email is verified",
+  "text": "Your account is ready. Complete your profile and start exploring events. event ara ******************** Welcome to Eventara! ******************** Hi *new-person@example.com* , your account is now active. Let's get you set up — it only takes a minute. Get started in 3 steps 1 Complete your profile Add your name, photo, and preferences so others know who you are. 2 Explore events Browse upcoming events in your area or discover new communities. 3 Create or join an event Host your own event or RSVP to one that interests you. Get Started ( http://localhost:3001 ) If you did not create this account, please contact us immediately. You received this email because an action was performed on your Eventara account. If this wasn't you, you can safely ignore this message."
+}

@@ -1,0 +1,42 @@
+{
+  "DELETE /queues/dlq": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "DELETE /queues/dlq/{job_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /queues": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /queues/dlq": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "POST /queues/dlq/{job_id}/retry": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  }
+}

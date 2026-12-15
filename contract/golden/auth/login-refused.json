@@ -1,0 +1,92 @@
+{
+  "deleted": {
+    "body": {
+      "message": "Account is inactive or has been deleted",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "deletionGraceExpired": {
+    "body": {
+      "message": "Account deletion grace period has expired and the account is awaiting final deletion",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "inactive": {
+    "body": {
+      "message": "Account is inactive or has been deleted",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "locked": {
+    "body": {
+      "message": "Account is temporarily locked due to too many failed login attempts",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 423
+  },
+  "missingPassword": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "password"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "unknownEmail": {
+    "body": {
+      "message": "Invalid email or password",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "unverified": {
+    "body": {
+      "message": "Email must be verified before completing onboarding",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "wrongPassword": {
+    "body": {
+      "message": "Invalid email or password",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  }
+}

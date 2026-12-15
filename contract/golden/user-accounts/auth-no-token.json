@@ -1,0 +1,58 @@
+{
+  "GET /user-accounts": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /user-accounts/roles": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "GET /user-accounts/{user_id}": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "PATCH /user-accounts/{user_id}/email": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "PATCH /user-accounts/{user_id}/role": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "POST /user-accounts/{user_id}/account-deletion": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  },
+  "POST /user-accounts/{user_id}/password-reset": {
+    "body": {
+      "message": "Not authenticated",
+      "success": false
+    },
+    "status": 401,
+    "wwwAuthenticate": "Bearer"
+  }
+}

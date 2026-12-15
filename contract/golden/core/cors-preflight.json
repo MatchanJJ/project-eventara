@@ -1,0 +1,20 @@
+{
+  "allowCredentials": "true",
+  "allowHeaders": [
+    "AUTHORIZATION",
+    "CONTENT-TYPE"
+  ],
+  "allowMethods": [
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT"
+  ],
+  "allowOrigin": "http://localhost:3001",
+  "maxAge": "600",
+  "ok": true,
+  "varyOrigin": true
+}

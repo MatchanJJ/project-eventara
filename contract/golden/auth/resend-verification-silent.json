@@ -1,0 +1,32 @@
+{
+  "inactive": {
+    "body": {
+      "message": "If that email address is in our system and unverified, a new confirmation link has been sent.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "unknown": {
+    "body": {
+      "message": "If that email address is in our system and unverified, a new confirmation link has been sent.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "verified": {
+    "body": {
+      "message": "If that email address is in our system and unverified, a new confirmation link has been sent.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  }
+}

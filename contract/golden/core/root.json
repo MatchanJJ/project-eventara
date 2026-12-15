@@ -1,0 +1,12 @@
+{
+  "body": {
+    "description": "API for Eventara, the ultimate event management platform by Davao Defi.",
+    "docs": "/docs",
+    "name": "Eventara API",
+    "version": "0.1.0"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

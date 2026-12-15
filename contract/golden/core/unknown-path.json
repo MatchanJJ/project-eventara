@@ -1,0 +1,9 @@
+{
+  "body": {
+    "detail": "Not Found"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 404
+}

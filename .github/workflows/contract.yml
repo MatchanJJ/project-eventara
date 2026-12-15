@@ -1,0 +1,154 @@
+name: API contract
+
+# The contract suite in contract/ sends the same HTTP requests to the Python API and to the
+# Hono Worker, and both must reproduce the golden files recorded from Python. Against the
+# Worker it runs only the modules listed in contract/src/ported.ts.
+on:
+  pull_request:
+    paths:
+      - "contract/**"
+      - "api/**"
+      - "server/**"
+      - ".github/workflows/contract.yml"
+
+permissions:
+  contents: read
+
+env:
+  PG_URL: postgres://postgres:postgres@localhost:5432
+  # The suite resets only a local database named contract and a local Redis (src/guard.ts).
+  CONTRACT_DATABASE_URL: postgres://postgres:postgres@localhost:5432/contract
+  CONTRACT_REDIS_URL: redis://localhost:6380 # read by the suite and by scripts/python-api.sh
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  python:
+    name: Contract against the Python API
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6380:6379 # the suite's own port, as in contract/docker-compose.yml
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          (cd server && uv sync)
+          (cd api && npm ci)
+          (cd contract && npm ci)
+
+      - name: Type check the suite
+        run: npm run typecheck
+        working-directory: contract
+
+      # Mailpit needs the certificate at start, so it runs here rather than as a service.
+      - name: Start Mailpit with a STARTTLS certificate
+        run: |
+          contract/scripts/tls.sh
+          docker run -d --name mailpit -p 1025:1025 -p 8025:8025 \
+            -v "$PWD/contract/.tls:/tls:ro" \
+            -e MP_SMTP_TLS_CERT=/tls/cert.pem -e MP_SMTP_TLS_KEY=/tls/key.pem -e MP_SMTP_AUTH_ACCEPT_ANY=1 \
+            axllent/mailpit
+
+      - name: Create the database from api/db
+        run: contract/scripts/database.sh
+
+      - name: Start the Python API
+        run: |
+          contract/scripts/python-api.sh > python-api.log 2>&1 &
+          for i in $(seq 60); do curl -sf localhost:8000/health && exit 0; sleep 1; done
+          cat python-api.log
+          exit 1
+
+      - name: Run the contracts
+        run: npm test
+        working-directory: contract
+
+      - name: Python API log
+        if: failure()
+        run: cat python-api.log
+
+  hono:
+    name: Contract against the Worker (ported modules)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          (cd api && npm ci)
+          (cd contract && npm ci)
+
+      - name: Create the database from api/db
+        run: contract/scripts/database.sh
+
+      - name: Start the Worker under wrangler dev
+        working-directory: api
+        env:
+          # Point Hyperdrive's local connection at the contract database.
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgres://postgres:postgres@localhost:5432/contract
+        run: |
+          cp .dev.vars.example .dev.vars
+          npx wrangler dev --port 8787 > ../wrangler.log 2>&1 &
+          for i in $(seq 90); do curl -sf localhost:8787/health && exit 0; sleep 1; done
+          cat ../wrangler.log
+          exit 1
+
+      - name: Run the contracts of the ported modules
+        run: npm test
+        working-directory: contract
+        env:
+          CONTRACT_TARGET: hono
+
+      - name: Worker log
+        if: failure()
+        run: cat wrangler.log

@@ -1,0 +1,52 @@
+{
+  "accessToken": {
+    "body": {
+      "message": "Invalid token type",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "empty": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "refresh_token"
+          ],
+          "msg": "String should have at least 1 character",
+          "type": "string_too_short"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "expired": {
+    "body": {
+      "message": "Token has expired",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "forged": {
+    "body": {
+      "message": "Invalid token",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  }
+}

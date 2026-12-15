@@ -1,0 +1,8 @@
+{
+  "body": {
+    "message": "Too many login attempts for this account. Try again in <seconds> second(s).",
+    "success": false
+  },
+  "retryAfter": "<seconds>",
+  "status": 429
+}

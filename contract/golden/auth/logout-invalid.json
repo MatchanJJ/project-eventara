@@ -1,0 +1,22 @@
+{
+  "accessToken": {
+    "body": {
+      "message": "Invalid token type",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 400
+  },
+  "forged": {
+    "body": {
+      "message": "Invalid token",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 400
+  }
+}

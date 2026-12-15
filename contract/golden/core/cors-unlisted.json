@@ -1,0 +1,11 @@
+{
+  "cors": {
+    "allowCredentials": "true",
+    "allowHeaders": null,
+    "allowMethods": null,
+    "allowOrigin": null,
+    "maxAge": null,
+    "ok": true
+  },
+  "status": 200
+}

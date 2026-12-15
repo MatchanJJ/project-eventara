@@ -1,0 +1,42 @@
+{
+  "expired": {
+    "body": {
+      "message": "Token has expired",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 401
+  },
+  "forged": {
+    "body": {
+      "message": "Invalid token",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 400
+  },
+  "shortCode": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "code"
+          ],
+          "msg": "String should have at least 6 characters",
+          "type": "string_too_short"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  }
+}
