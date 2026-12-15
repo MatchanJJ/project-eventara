@@ -1,13 +1,26 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { authRoutes } from "./auth/routes";
 import { allowedOrigins } from "./config";
+import { createSql, type Sql } from "./db";
 import { headAsDeclared, onError, routingError, securityHeaders } from "./http";
 
-export type AppEnv = { Bindings: Env };
+export type AppEnv = { Bindings: Env; Variables: { sql: Sql } };
 
 export const app = new Hono<AppEnv>();
 
 app.use(securityHeaders);
+
+// A database client per request (it connects on its first query), closed after the response.
+app.use(async (c, next) => {
+  const sql = createSql(c.env);
+  c.set("sql", sql);
+  try {
+    await next();
+  } finally {
+    c.executionCtx.waitUntil(sql.end({ timeout: 5 }));
+  }
+});
 
 // Same policy as FastAPI's CORSMiddleware in main.py: listed origins, credentials, any method and header.
 // Like Starlette, only an OPTIONS with Origin and Access-Control-Request-Method is a preflight;
@@ -37,7 +50,8 @@ app.get("/", (c) =>
 
 app.get("/health", (c) => c.json({ status: "ok" }));
 
-// Route modules are mounted here as they are ported (auth, users, events, venues, ...).
+// Route modules, mounted as they are ported.
+app.route("/auth", authRoutes);
 
 app.notFound(routingError(app));
 app.onError(onError);
