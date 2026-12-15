@@ -1,0 +1,24 @@
+{
+  "newcomer": {
+    "body": {
+      "data": [],
+      "message": "Events attended retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "volunteer": {
+    "body": {
+      "data": [],
+      "message": "Events attended retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  }
+}

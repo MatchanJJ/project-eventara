@@ -1,0 +1,79 @@
+{
+  "all": {
+    "body": {
+      "data": [
+        {
+          "attended_at": "2025-03-01T05:00:00Z",
+          "event_banner_url": "https://cdn.example.test/events/banner.png",
+          "event_end_date": "2025-03-02T09:00:00Z",
+          "event_id": "<uuid:1>",
+          "event_start_date": "2025-03-01T01:00:00Z",
+          "event_title": "Coastal Cleanup",
+          "participant_id": "<uuid:2>",
+          "session_end_datetime": "2025-03-01T05:00:00Z",
+          "session_id": "<uuid:3>",
+          "session_start_datetime": "2025-03-01T01:00:00Z",
+          "session_title": "Morning shift",
+          "status": "attended"
+        },
+        {
+          "attended_at": "2025-02-01T00:00:00Z",
+          "event_banner_url": "https://cdn.example.test/events/banner.png",
+          "event_end_date": "2025-03-02T09:00:00Z",
+          "event_id": "<uuid:1>",
+          "event_start_date": "2025-03-01T01:00:00Z",
+          "event_title": "Coastal Cleanup",
+          "participant_id": "<uuid:4>",
+          "session_end_datetime": "2025-03-02T09:00:00Z",
+          "session_id": "<uuid:5>",
+          "session_start_datetime": "2025-03-02T05:00:00Z",
+          "session_title": "Afternoon shift",
+          "status": "registered"
+        }
+      ],
+      "message": "Events retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "limited": {
+    "body": {
+      "data": [
+        {
+          "attended_at": "2025-03-01T05:00:00Z",
+          "event_banner_url": "https://cdn.example.test/events/banner.png",
+          "event_end_date": "2025-03-02T09:00:00Z",
+          "event_id": "<uuid:1>",
+          "event_start_date": "2025-03-01T01:00:00Z",
+          "event_title": "Coastal Cleanup",
+          "participant_id": "<uuid:2>",
+          "session_end_datetime": "2025-03-01T05:00:00Z",
+          "session_id": "<uuid:3>",
+          "session_start_datetime": "2025-03-01T01:00:00Z",
+          "session_title": "Morning shift",
+          "status": "attended"
+        }
+      ],
+      "message": "Events retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "none": {
+    "body": {
+      "data": [],
+      "message": "Events retrieved successfully.",
+      "success": true
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  }
+}

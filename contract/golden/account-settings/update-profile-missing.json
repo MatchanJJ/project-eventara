@@ -1,0 +1,10 @@
+{
+  "body": {
+    "message": "Profile not found — onboarding must be completed before updating the profile",
+    "success": false
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 404
+}

@@ -1,0 +1,27 @@
+{
+  "again": {
+    "body": {
+      "message": "Account deletion is already scheduled",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 409
+  },
+  "scheduled": {
+    "body": {
+      "deletion_requested_at": "<now|naive>",
+      "deletion_scheduled_for": "<requested + 30 days>",
+      "grace_period_days": 30,
+      "message": "Account deletion scheduled. The account will be permanently deleted after the 30-day grace period unless the user logs in before then.",
+      "requested_by": "<fixture:user:admin>",
+      "success": true,
+      "user_id": "<fixture:user:admin>"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 202
+  }
+}

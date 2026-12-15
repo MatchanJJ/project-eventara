@@ -1,0 +1,20 @@
+{
+  "body": {
+    "access_token": "<jwt>",
+    "age_group": "teen",
+    "alias": "pat_updated",
+    "bio": "Hello.",
+    "education_level": "senior_high_school_graduate",
+    "first_name": "Patricia",
+    "gender": "male",
+    "last_name": "Participant",
+    "message": "Profile updated successfully.",
+    "occupation": "Engineer",
+    "success": true,
+    "user_id": "<fixture:user:participant>"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

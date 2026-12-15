@@ -1,0 +1,213 @@
+{
+  "badAlias": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "alias"
+          ],
+          "msg": "Value error, Alias may only contain lowercase letters, numbers, and underscores",
+          "type": "value_error"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "empty": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "alias"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "first_name"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "last_name"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "age_group"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "gender"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "body",
+            "education_level"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "notAnObject": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body"
+          ],
+          "msg": "Input should be a valid dictionary or object to extract fields from",
+          "type": "model_attributes_type"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "shortAlias": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "alias"
+          ],
+          "msg": "String should have at least 3 characters",
+          "type": "string_too_short"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "tooLong": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "occupation"
+          ],
+          "msg": "String should have at most 150 characters",
+          "type": "string_too_long"
+        },
+        {
+          "loc": [
+            "body",
+            "bio"
+          ],
+          "msg": "String should have at most 500 characters",
+          "type": "string_too_long"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "unknownEnums": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "age_group"
+          ],
+          "msg": "Input should be 'child', 'teen', 'adult' or 'senior'",
+          "type": "enum"
+        },
+        {
+          "loc": [
+            "body",
+            "gender"
+          ],
+          "msg": "Input should be 'male' or 'female'",
+          "type": "enum"
+        },
+        {
+          "loc": [
+            "body",
+            "education_level"
+          ],
+          "msg": "Input should be 'no_formal_education', 'elementary_level', 'elementary_graduate', 'junior_high_school_level', 'junior_high_school_graduate', 'senior_high_school_level', 'senior_high_school_graduate', 'vocational_trade_certificate', 'college_level_undergraduate', 'associate_degree', 'bachelors_degree', 'masters_degree' or 'doctorate_degree'",
+          "type": "enum"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "wrongTypes": {
+    "body": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "first_name"
+          ],
+          "msg": "Input should be a valid string",
+          "type": "string_type"
+        },
+        {
+          "loc": [
+            "body",
+            "last_name"
+          ],
+          "msg": "Input should be a valid string",
+          "type": "string_type"
+        }
+      ],
+      "message": "Validation failed.",
+      "success": false
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  }
+}
