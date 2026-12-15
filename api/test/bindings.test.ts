@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import worker from "../src/index";
 import { handlers, type Job } from "../src/jobs/queue";
 import { runSchedule, SCHEDULES } from "../src/jobs/schedules";
-import { mailer } from "../src/mail";
+import { mailer } from "../src/mail/mailer";
 import wranglerJsonc from "../wrangler.jsonc?raw";
 
 /** wrangler.jsonc as JSON: comments outside strings and trailing commas removed. */
