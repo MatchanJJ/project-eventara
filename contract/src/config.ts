@@ -4,7 +4,10 @@ export type Target = "python" | "hono";
 
 export const TARGET: Target = process.env.CONTRACT_TARGET === "hono" ? "hono" : "python";
 
-export const BASE_URL = (process.env.CONTRACT_BASE_URL ?? (TARGET === "hono" ? "http://localhost:8787" : "http://localhost:8000")).replace(/\/$/, "");
+// The Worker is reached on 127.0.0.1, not localhost: where localhost resolves to ::1 first (as
+// on GitHub's runners), wrangler dev would see the client as ::1, while the Python API, which
+// listens on IPv4 only, records 127.0.0.1 in the login history the goldens pin.
+export const BASE_URL = (process.env.CONTRACT_BASE_URL ?? (TARGET === "hono" ? "http://127.0.0.1:8787" : "http://localhost:8000")).replace(/\/$/, "");
 
 /**
  * The database both APIs use. The suite empties it before each file, so it has its own variable
