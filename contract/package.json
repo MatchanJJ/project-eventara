@@ -9,8 +9,7 @@
   "scripts": {
     "test": "vitest run",
     "record": "vitest run --update",
-    "typecheck": "tsc --noEmit",
-    "routes": "node scripts/routes.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
