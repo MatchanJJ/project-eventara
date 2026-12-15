@@ -1,0 +1,22 @@
+{
+  "request": {
+    "params": {
+      "page": "abc"
+    }
+  },
+  "status": 422,
+  "body": {
+    "success": false,
+    "message": "Validation failed.",
+    "errors": [
+      {
+        "loc": [
+          "query",
+          "page"
+        ],
+        "msg": "Input should be a valid integer, unable to parse string as an integer",
+        "type": "int_parsing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+name: Cloudflare API spike
+
+on:
+  pull_request:
+    paths:
+      - "spikes/cf-api/**"
+      - ".github/workflows/cf-api-spike.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  spike:
+    name: Hono on Workers (typecheck, tests in workerd, bundle)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spikes/cf-api
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      WRANGLER_SEND_METRICS: "false"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: spikes/cf-api/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Load the contract schema and seed into Postgres
+        run: scripts/load-db.sh postgres://postgres:postgres@localhost:5432/postgres
+
+      - name: Tests in workerd (Hyperdrive contract, bcrypt, sanitizer, email binding)
+        run: npm test
+
+      - name: Bundle (wrangler deploy --dry-run, no account needed)
+        run: npx wrangler deploy --dry-run --outdir dist
